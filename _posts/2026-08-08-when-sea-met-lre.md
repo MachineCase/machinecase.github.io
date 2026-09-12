@@ -241,5 +241,17 @@ Three directions extend this research:
 
 ---
 
+## Update (2026-09-11): macOS 26.6.1 hardened the trailing-payload path
+
+The claim in *Gatekeeper Complacency* that you can "ad-hoc sign the binary after injection and macOS accepts it" stopped being true on macOS 26.6.1 (Darwin 25.6.0). This post was verified on Darwin 25.5.0, where the original pipeline, payload appended past the end of `__LINKEDIT`, `LC_NOTE` pointing at it, `codesign -f -s -` on the result, still signed and ran. On 26.6.1 the same pipeline dies at signing: `codesign` fails with `main executable failed strict validation`, and `ldid -S` fails the same way with `end >= size - 0x10`.
+
+The root cause is not the `LC_NOTE`. Both tools now compute the end of signable content from the `__LINKEDIT` *structures* (function starts, exports trie, chained fixups, code signature), not from the segment's `filesize`, so any byte after the last declared structure is junk, and a control build with trailing payload data and **no `LC_NOTE` at all** is rejected identically, which isolates the load command from the trailing bytes. Extending `filesize`/`vmsize` of `__LINKEDIT` to cover the payload does not help either, the validation reads the structures, not the segment bounds.
+
+The fix mirrors what Dart actually ships: in a real `dart compile exe` binary the `__dart_app_snap` note points *inside a mapped segment*, before `__LINKEDIT`, not past it. So the updated pipeline puts the blob in a real section at link time (`.section __DATA,__lre_note` plus `.incbin`), then **strips the section entry from the segment header** so the payload remains only as anonymous gap bytes inside `__DATA`'s range, with no section name visible in `otool -l`, patches the `LC_NOTE` by hand into the header padding pointing at those bytes, and signs ad-hoc last. The stub source is unchanged, both variants (zlib and dynamic-key XOR) run `exit=0` on 26.6.1, and the dynamic-key variant still measures 80.4% whole-file entropy, matching the numbers above. The trailing-payload layout itself stays dead on 26.6.1 by both stock tools: `ldid` computes the end of signable content from the `__LINKEDIT` structures as well, so extending the segment's `filesize` to cover the payload does not change its assertion, and a pure `codesign` re-sign of trailing data fails identically. One trade-off is honest to state: the payload now lives inside a mapped segment's range instead of outside every segment, which costs the "not in any segment" property the original layout had, though the stub still reads it from disk via `open` + `mmap` of its own file. And one gotcha for the dynamic-key stub: linker-placed sections sit on 0x100-aligned offsets, so `offset & 0xFF` derives key 0 and the stub rejects it, fixed by a few padding bytes in the section and pointing the note at `section_offset + K`.
+
+Build scripts for both variants, `build_cloak.sh` (zlib) and `build_cloak_dyn.sh` (dynamic key), are in the repository.
+
+---
+
 *Part 3 of the series.*  
 *[Part 1: SEA Defense Evasion](/posts/sea-node-defenseEvasion/) · [Part 2: Reversing Dart AOT on macOS](/posts/dart-reverse-macos/)*
