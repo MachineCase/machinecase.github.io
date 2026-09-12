@@ -10,6 +10,10 @@
   icon: "fas fa-envelope"
   noblank: true # open link in current tab
 
+- type: linkedin
+  icon: "fab fa-linkedin"
+  url: "https://www.linkedin.com/in/02f3l1p3-r0m4n02/"
+
 - type: rss
   icon: "fas fa-rss"
   noblank: true
