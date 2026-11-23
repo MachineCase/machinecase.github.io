@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<h1>Categories</h1>
+<hr>
+<ul>
+{% for category in site.categories %}
+  <li>{{ category[0] }} <span class="d">({{ category[1] | size }})</span></li>
+{% endfor %}
+</ul>
+<hr>
+<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>

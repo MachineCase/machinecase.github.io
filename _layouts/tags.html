@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<h1>Tags</h1>
+<hr>
+<ul>
+{% for tag in site.tags %}
+  <li>{{ tag[0] }} <span class="d">({{ tag[1] | size }})</span></li>
+{% endfor %}
+</ul>
+<hr>
+<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>

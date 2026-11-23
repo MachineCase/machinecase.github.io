@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<h1>Archives</h1>
+<hr>
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in posts_by_year %}
+<h2>{{ year.name }}</h2>
+<ul>
+{% for post in year.items %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="d">({{ post.date | date: "%d/%m/%Y" }})</span></li>
+{% endfor %}
+</ul>
+{% endfor %}
+<hr>
+<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>

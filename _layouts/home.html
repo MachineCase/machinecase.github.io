@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<h1>{{ site.title }}</h1>
+<p class="sub">{{ site.tagline }}</p>
+<hr>
+
+<ul>
+{% for post in site.posts %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="d">({{ post.date | date: "%d/%m/%Y" }})</span></li>
+{% endfor %}
+</ul>
+
+<hr>
+<p class="foot">
+<a href="https://github.com/machinecase">github</a> ·
+<a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
+<a href="{{ '/archives/' | relative_url }}">archives</a> ·
+<a href="{{ '/about/' | relative_url }}">about</a>
+<br>
+Felipe Romano, S&atilde;o Paulo
+</p>
