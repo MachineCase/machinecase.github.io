@@ -1,22 +1,43 @@
 ---
 layout: default
 ---
-<h1>{{ site.title }}</h1>
-<p class="sub">{{ site.tagline }}</p>
-<hr>
+<div class="bubbles" aria-hidden="true">
+  <span class="bubble" style="left:5%;width:70px;height:70px;animation-duration:24s;animation-delay:0s"></span>
+  <span class="bubble" style="left:16%;width:26px;height:26px;animation-duration:17s;animation-delay:4s"></span>
+  <span class="bubble" style="left:28%;width:50px;height:50px;animation-duration:27s;animation-delay:8s"></span>
+  <span class="bubble" style="left:43%;width:18px;height:18px;animation-duration:15s;animation-delay:2s"></span>
+  <span class="bubble" style="left:58%;width:84px;height:84px;animation-duration:31s;animation-delay:6s"></span>
+  <span class="bubble" style="left:72%;width:36px;height:36px;animation-duration:20s;animation-delay:10s"></span>
+  <span class="bubble" style="left:84%;width:60px;height:60px;animation-duration:25s;animation-delay:3s"></span>
+  <span class="bubble" style="left:94%;width:22px;height:22px;animation-duration:18s;animation-delay:7s"></span>
+</div>
 
-<ul>
+<section class="hero">
+  <h1 class="mc-title">{{ site.title }}</h1>
+  <p class="mc-sub">{{ site.tagline }}</p>
+</section>
+
+<section class="posts" id="posts">
 {% for post in site.posts %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="d">({{ post.date | date: "%d/%m/%Y" }})</span></li>
+  {% assign tags = post.tags | join: ',' | downcase %}
+  <a class="post-card glass" href="{{ post.url | relative_url }}"
+     data-tags="{{ tags | escape }}"
+     style="view-transition-name: card-{{ post.slug }};">
+    <div class="post-top">
+      <span class="thumb" aria-hidden="true">
+        {% if post.tags contains 'SEA' %}
+        <svg viewBox="0 0 48 48" role="img"><rect x="4" y="11" width="40" height="26" rx="7" fill="#e8f2ff" stroke="#cfe3ff"/><rect x="9" y="18" width="13" height="12" rx="3" fill="#0a84ff"/><rect x="26" y="18" width="13" height="5" rx="2" fill="#9ec9ff"/><rect x="26" y="26" width="9" height="4" rx="2" fill="#9ec9ff"/><text x="15.5" y="27" font-size="6" fill="#fff" font-family="-apple-system,sans-serif" text-anchor="middle">SEA</text></svg>
+        {% elsif post.tags contains 'Dart' %}
+        <svg viewBox="0 0 48 48" role="img"><rect x="4" y="9" width="40" height="30" rx="8" fill="#eef7f0" stroke="#d5ead9"/><rect x="9" y="15" width="30" height="18" rx="5" fill="#fff" stroke="#bfe0c7"/><path d="M14 22h20M14 26h13" stroke="#34a853" stroke-width="2" stroke-linecap="round"/><text x="24" y="41" font-size="5.5" fill="#2b7a3f" font-family="-apple-system,sans-serif" text-anchor="middle">dart compile exe</text></svg>
+        {% else %}
+        <svg viewBox="0 0 48 48" role="img"><rect x="4" y="10" width="40" height="28" rx="8" fill="#fff7e8" stroke="#ffe3b0"/><rect x="9" y="16" width="30" height="7" rx="3" fill="#ffb340"/><text x="24" y="21.5" font-size="5" fill="#7a4a00" font-family="-apple-system,sans-serif" text-anchor="middle">LC_NOTE</text><rect x="9" y="27" width="12" height="5" rx="2" fill="#ffd99a"/><rect x="24" y="27" width="15" height="5" rx="2" fill="#ffd99a"/></svg>
+        {% endif %}
+      </span>
+      <span class="post-date">{{ post.date | date: "%d/%m/%Y" }}</span>
+    </div>
+    <span class="post-title" style="view-transition-name: title-{{ post.slug }};">{{ post.title }}</span>
+    <span class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 130 }}</span>
+    <span class="post-more">read →</span>
+  </a>
 {% endfor %}
-</ul>
-
-<hr>
-<p class="foot">
-<a href="https://github.com/machinecase">github</a> ·
-<a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
-<a href="{{ '/archives/' | relative_url }}">archives</a> ·
-<a href="{{ '/about/' | relative_url }}">about</a>
-<br>
-Felipe Romano, S&atilde;o Paulo
-</p>
+</section>
