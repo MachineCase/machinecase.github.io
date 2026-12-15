@@ -3,7 +3,7 @@ title: "Defense Evasion via Single Executable Applications (SEA) in Node.js"
 date: 2026-05-10 10:37:00 -0300
 categories: [Malware Analysis, Security Research]
 tags: [Node.js, SEA, Defense Evasion, Threat Hunting, Malware Analysis]
-image: "https://image.lichess1.org/display?fmt=png&h=550&op=thumbnail&path=kingscrusher-youtube:ublog:XkttvtBA:g0oS4YOv.png&w=880&sig=a5fb9cedfacf505340f5df58bb19792f3d5e2720"
+image: "/assets/images/posts/sea.png"
 ---
 
 
