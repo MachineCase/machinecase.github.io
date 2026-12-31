@@ -1,10 +1,44 @@
+{% assign L = page.lang | default: 'en' %}
+{% assign UI = site.data.i18n[L] %}
+{% assign T = site.data.translations[page.ref] %}
+{% assign html_lang = L %}
+{% if L == 'pt' %}{% assign html_lang = 'pt-BR' %}{% endif %}
+{% assign home_url = '/' %}
+{% assign timeline_url = '/dprk-macos-timeline/' %}
+{% assign archives_url = '/archives/' %}
+{% assign categories_url = '/categories/' %}
+{% assign about_url = '/about/' %}
+{% if L == 'pt' %}
+{% assign home_url = '/pt/' %}
+{% assign timeline_url = '/pt/dprk-macos-timeline/' %}
+{% assign archives_url = '/pt/archives/' %}
+{% assign categories_url = '/pt/categories/' %}
+{% assign about_url = '/pt/about/' %}
+{% endif %}
+{% assign other_lang = 'pt' %}
+{% assign other_label = 'PT' %}
+{% assign other_name = 'Português' %}
+{% if L == 'pt' %}
+{% assign other_lang = 'en' %}
+{% assign other_label = 'EN' %}
+{% assign other_name = 'English' %}
+{% endif %}
+{% if T %}
+{% assign other_url = T[other_lang] %}
+{% else %}
+{% assign other_url = '/' %}
+{% if other_lang == 'pt' %}{% assign other_url = '/pt/' %}{% endif %}
+{% endif %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ html_lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<meta name="description" content="{{ page.description | default: UI.description | escape }}">
+{% if T %}<link rel="alternate" hreflang="x-default" href="{{ T.en | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ T.en | absolute_url }}">
+<link rel="alternate" hreflang="pt-BR" href="{{ T.pt | absolute_url }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -222,6 +256,13 @@ p,li{color:var(--text)}
 }
 .theme-toggle:hover{border-color:var(--blue)}
 
+.lang-switch{
+  margin-left:.4rem;font-size:.7rem;line-height:1;font-weight:600;letter-spacing:.04em;
+  color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .5rem;background:var(--card);
+}
+.lang-switch:hover{border-color:var(--blue);color:var(--blue)}
+
 /* view transitions */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
@@ -236,15 +277,16 @@ p,li{color:var(--text)}
 <header class="site-header">
   <div class="header-inner">
     <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    <a class="brand" href="{{ home_url | relative_url }}">{{ site.title }}</a>
+    <a class="lang-switch" href="{{ other_url | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ other_name }}">{{ other_label }}</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="{{ UI.toggle_theme }}" title="{{ UI.toggle_theme }}">◐</button>
     <nav>
-      <a href="{{ '/' | relative_url }}">posts</a>
-      <a href="{{ '/dprk-macos-timeline/' | relative_url }}">timeline</a>
-      <a href="{{ '/archives/' | relative_url }}">archives</a>
-      <a href="{{ '/categories/' | relative_url }}">categories</a>
-      <a href="{{ '/about/' | relative_url }}">about</a>
-      <a href="https://monitor.machinecase.com.br/">radar</a>
+      <a href="{{ home_url | relative_url }}">{{ UI.nav.posts }}</a>
+      <a href="{{ timeline_url | relative_url }}">{{ UI.nav.timeline }}</a>
+      <a href="{{ archives_url | relative_url }}">{{ UI.nav.archives }}</a>
+      <a href="{{ categories_url | relative_url }}">{{ UI.nav.categories }}</a>
+      <a href="{{ about_url | relative_url }}">{{ UI.nav.about }}</a>
+      <a href="https://monitor.machinecase.com.br/">{{ UI.nav.radar }}</a>
     </nav>
   </div>
 </header>
@@ -257,11 +299,11 @@ p,li{color:var(--text)}
   <div class="footer-inner">
     <span>Felipe Romano, São Paulo</span>
     <span>
-      <a href="https://github.com/machinecase">github</a> ·
-      <a href="https://monitor.machinecase.com.br/">radar</a> ·
-      <a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
-      <a href="{{ '/archives/' | relative_url }}">archives</a> ·
-      <a href="{{ '/about/' | relative_url }}">about</a>
+      <a href="https://github.com/machinecase">{{ UI.footer.github }}</a> ·
+      <a href="https://monitor.machinecase.com.br/">{{ UI.footer.radar }}</a> ·
+      <a href="{{ '/feed.xml' | relative_url }}">{{ UI.footer.rss }}</a> ·
+      <a href="{{ archives_url | relative_url }}">{{ UI.footer.archives }}</a> ·
+      <a href="{{ about_url | relative_url }}">{{ UI.footer.about }}</a>
     </span>
   </div>
 </footer>

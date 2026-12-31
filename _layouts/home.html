@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{% assign L = page.lang | default: 'en' %}
+{% assign UI = site.data.i18n[L] %}
+{% assign home_posts = site.posts | where: "lang", L %}
 <div class="bubbles" aria-hidden="true">
   <span class="bubble" style="left:5%;width:70px;height:70px;animation-duration:24s;animation-delay:0s"></span>
   <span class="bubble" style="left:16%;width:26px;height:26px;animation-duration:17s;animation-delay:4s"></span>
@@ -14,11 +17,11 @@ layout: default
 
 <section class="hero">
   <h1 class="mc-title">{{ site.title }}</h1>
-  <p class="mc-sub">{{ site.tagline }}</p>
+  <p class="mc-sub">{{ UI.tagline }}</p>
 </section>
 
 <section class="posts" id="posts">
-{% for post in site.posts %}
+{% for post in home_posts %}
   {% assign tags = post.tags | join: ',' | downcase %}
   <a class="post-card glass" href="{{ post.url | relative_url }}"
      data-tags="{{ tags | escape }}"
@@ -33,7 +36,7 @@ layout: default
     </div>
     <span class="post-title" style="view-transition-name: title-{{ post.slug }};">{{ post.title }}</span>
     <span class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 130 }}</span>
-    <span class="post-more">read →</span>
+    <span class="post-more">{{ UI.read }}</span>
   </a>
 {% endfor %}
 </section>

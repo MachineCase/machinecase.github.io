@@ -4,6 +4,8 @@ date: 2026-05-24 05:27:00 -0300
 categories: [Malware Analysis, Security Research]
 tags: [Dart, AOT, Reverse Engineering, blutter, macOS, Mach-O, LC_NOTE, Reflective Loading, MITRE]
 image: "/assets/images/posts/dart.png"
+lang: en
+ref: dart-reverse-macos
 ---
 
 ## The problem

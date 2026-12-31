@@ -231,13 +231,330 @@
     }
   ];
 
+  // Brazilian Portuguese overlay for the detail fields, keyed by campaign id.
+  // Campaign names, ids, years, phase codes, cluster/malware labels, source
+  // labels and source references stay as they are.
+  var PT_DETAILS = {
+    "applejeus-2018": {
+      initial: "Aplicativo de negociação trojanizado",
+      technique: "pós-instalação + LaunchDaemon + XOR; Base64 + RC4; osascript*",
+      persistence: "LaunchDaemon",
+      c2: "HTTP POST para celasllc.com/checkupdate.php; cabeçalho GIF89a",
+      confidence: "Alta (nota em nível de amostra)",
+      note: "* osascript é de nível de amostra; a fonte pública citada descreve pós-instalação, LaunchDaemon, XOR e RC4."
+    },
+    "unioncryptotrader-2019": {
+      initial: "Aplicativo de negociação trojanizado",
+      technique: "pós-instalação /bin/sh + LaunchDaemon + Base64 + AES-CBC + em memória; bash*",
+      persistence: "LaunchDaemon",
+      c2: "HTTPS unioncrypto.vip/update via libcurl; alternativa /tmp/updater",
+      confidence: "Alta (nota em nível de amostra)",
+      note: "* bash é de nível de amostra; a fonte citada descreve um pós-instalação /bin/sh, Base64, AES-CBC e execução em memória."
+    },
+    "operation-interception-2019": {
+      initial: "Oferta de emprego falsa",
+      technique: "Mach-O assinado",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "applejeus-jmt-2020": {
+      initial: "Aplicativo de negociação trojanizado",
+      technique: "pós-instalação + LaunchDaemon + XOR",
+      persistence: "LaunchDaemon",
+      c2: "HTTPS beastgoc.com/grepmonux.php; tarefas XOR",
+      confidence: "Alta"
+    },
+    "dacls-2020": {
+      initial: "Aplicativo de 2FA trojanizado",
+      technique: "Mach-O + LaunchItem + osascript",
+      persistence: "LaunchAgent",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "watchcat-2020": {
+      initial: "n/d",
+      technique: "Mach-O + LaunchDaemon + launchctl",
+      persistence: "LaunchDaemon",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "four-families-2020": {
+      initial: "Aplicativos trojanizados de negociação e 2FA",
+      technique: "n/d",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta (atribuição à família)"
+    },
+    "applejeus-update-2021": {
+      initial: "Aplicativos de negociação trojanizados",
+      technique: "pós-instalação + LaunchDaemon + estágio 2",
+      persistence: "LaunchDaemon",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "tradertraitor-2022": {
+      initial: "Oferta de emprego falsa / aplicativo de negociação",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "operation-interception-2022": {
+      initial: "Oferta de emprego falsa",
+      technique: "Mach-O assinado",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "rustbucket-2022": {
+      initial: "Leitor de PDF falso",
+      technique: "AppleScript + Rust",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "kandykorn-2023": {
+      initial: "Discord / bot de arbitragem",
+      technique: "Python + Mach-O + carregamento reflexivo",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "objcshellz-2023": {
+      initial: "Download subsequente",
+      technique: "Objective-C",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "3cx-2023": {
+      initial: "Cadeia de suprimentos",
+      technique: "Aplicativo de desktop trojanizado",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "jumpcloud-2023": {
+      initial: "Cadeia de suprimentos",
+      technique: "Payloads de macOS",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "contagious-interview-2023": {
+      initial: "Entrevista de emprego falsa",
+      technique: "npm + JavaScript / BeaverTail",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "spectralblur-2024": {
+      initial: "Backdoor",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "rustdoor-2024": {
+      initial: "Entrevista de emprego falsa",
+      technique: "Rust",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "hidden-risk-2024": {
+      initial: "PDF falso de notícias sobre criptomoedas",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "flutter-2024": {
+      initial: "Aplicativo falso",
+      technique: "Flutter / Dart",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "ferret-2024": {
+      initial: "Videoconferência falsa",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "ottercookie-2024": {
+      initial: "Entrevista de emprego falsa",
+      technique: "JavaScript",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "nimdoor-2025": {
+      initial: "SDK do Zoom falso",
+      technique: "AppleScript + Nim / C++",
+      persistence: "LaunchAgent + tratamento de sinais",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "ghostcall-2025": {
+      initial: "Zoom / Teams falsos",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "flexibleferret-2025": {
+      initial: "Entrevista de emprego falsa",
+      technique: "Mach-O assinado",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "sapphire-sleet-2026": {
+      initial: "Reuniões falsas / ClickFix",
+      technique: "AppleScript + TCC + ClickFix",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "mach-o-man-2026": {
+      initial: "Zoom / Google Meet falsos",
+      technique: "Mach-O + ClickFix",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Relatada",
+      note: "Reportado; o relatório técnico primário não estava disponível na data de corte."
+    },
+    "tradertraitor-terraform-2026": {
+      initial: "Oferta de emprego falsa / Terraform",
+      technique: "Terraform + Bash + Python",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "theme-forest-rat-2026": {
+      initial: "Entrevista de emprego falsa",
+      technique: "Mach-O",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    },
+    "contagious-interview-ottercookie-2026": {
+      initial: "Entrevista de emprego falsa",
+      technique: "Instaladores de macOS + JavaScript",
+      persistence: "n/d",
+      c2: "n/d",
+      confidence: "Alta"
+    }
+  };
+
   var PHASES = {
     I: { label: "Phase I", title: "Trojanized applications", years: "2018-2020" },
     II: { label: "Phase II", title: "Fake recruiters and supply chain", years: "2021-2023" },
     III: { label: "Phase III", title: "Fake meetings and developer workflows", years: "2024-2026" }
   };
 
+  var PHASES_PT = {
+    I: { label: "Fase I", title: "Aplicativos trojanizados", years: "2018-2020" },
+    II: { label: "Fase II", title: "Recrutadores falsos e cadeia de suprimentos", years: "2021-2023" },
+    III: { label: "Fase III", title: "Reuniões falsas e fluxos de trabalho de desenvolvedores", years: "2024-2026" }
+  };
+
   var PHASE_ORDER = ["I", "II", "III"];
+
+  var UI_STRINGS = {
+    en: {
+      searchPlaceholder: "Search campaign, technique, year...",
+      searchAriaLabel: "Search campaigns",
+      phaseFilterAriaLabel: "Filter by phase",
+      allPhases: "All",
+      reset: "Reset",
+      timelineAriaLabel: "Campaign timeline",
+      footnote: "n/d = not detailed in the cited source. * Sample-level note.",
+      openFullscreen: "Open full-screen interactive timeline",
+      backToArticle: "Back to the article",
+      noResults: "No campaigns match this filter.",
+      close: "Close",
+      closeAriaLabel: "Close details",
+      selectKicker: "SELECT A CAMPAIGN",
+      detailTitle: "Campaign detail",
+      emptyPrompt: "Choose a block in the timeline to inspect the loader, encoding, persistence, C2, and sources.",
+      phaseKicker: "PHASE",
+      labels: {
+        malware: "Malware",
+        initial: "Initial access",
+        technique: "Loader / encoding",
+        persistence: "Persistence",
+        c2: "C2 / exfil",
+        confidence: "Confidence",
+        sources: "Sources"
+      },
+      count: function (n, total) {
+        return (n === total ? total : n + " of " + total) + " campaigns";
+      }
+    },
+    pt: {
+      searchPlaceholder: "Buscar campanha, técnica, ano...",
+      searchAriaLabel: "Buscar campanhas",
+      phaseFilterAriaLabel: "Filtrar por fase",
+      allPhases: "Todas",
+      reset: "Limpar",
+      timelineAriaLabel: "Linha do tempo das campanhas",
+      footnote: "n/d = não detalhado na fonte citada. * Nota em nível de amostra.",
+      openFullscreen: "Abrir a linha do tempo interativa em tela cheia",
+      backToArticle: "Voltar ao artigo",
+      noResults: "Nenhuma campanha corresponde a este filtro.",
+      close: "Fechar",
+      closeAriaLabel: "Fechar detalhes",
+      selectKicker: "SELECIONE UMA CAMPANHA",
+      detailTitle: "Detalhes da campanha",
+      emptyPrompt: "Escolha um bloco na linha do tempo para inspecionar o loader, codificação, persistência, C2 e fontes.",
+      phaseKicker: "FASE",
+      labels: {
+        malware: "Malware",
+        initial: "Acesso inicial",
+        technique: "Loader / codificação",
+        persistence: "Persistência",
+        c2: "C2 / exfil",
+        confidence: "Confiança",
+        sources: "Fontes"
+      },
+      count: function (n, total) {
+        return (n === total ? total : n + " de " + total) + " campanhas";
+      }
+    }
+  };
+
+  function detectLanguage() {
+    var lang = document.documentElement.lang || "";
+    return lang.toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+  }
+
+  function pickText(text, key, fallback) {
+    return text && text[key] !== undefined ? text[key] : fallback;
+  }
+
+  function localizeCampaign(c) {
+    var pt = PT_DETAILS[c.id];
+    if (!pt) return c;
+    return {
+      id: c.id,
+      year: c.year,
+      phase: c.phase,
+      name: c.name,
+      cluster: c.cluster,
+      malware: c.malware,
+      initial: pickText(pt, "initial", c.initial),
+      technique: pickText(pt, "technique", c.technique),
+      persistence: pickText(pt, "persistence", c.persistence),
+      c2: pickText(pt, "c2", c.c2),
+      confidence: pickText(pt, "confidence", c.confidence),
+      note: pickText(pt, "note", c.note),
+      sources: c.sources
+    };
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -257,6 +574,10 @@
   function init(root) {
     if (root.__dprkInit) return;
     root.__dprkInit = true;
+    var locale = detectLanguage();
+    var T = UI_STRINGS[locale];
+    var phases = locale === "pt" ? PHASES_PT : PHASES;
+    var campaigns = locale === "pt" ? CAMPAIGNS.map(localizeCampaign) : CAMPAIGNS;
     var embed = root.getAttribute("data-embed") === "true";
     root.replaceChildren();
 
@@ -266,19 +587,19 @@
     var search = document.createElement("input");
     search.type = "search";
     search.className = "dprk-tl-search-input";
-    search.placeholder = "Search campaign, technique, year...";
-    search.setAttribute("aria-label", "Search campaigns");
+    search.placeholder = T.searchPlaceholder;
+    search.setAttribute("aria-label", T.searchAriaLabel);
     searchWrap.appendChild(search);
     toolbar.appendChild(searchWrap);
 
     var phaseBar = el("div", "dprk-tl-phases");
     phaseBar.setAttribute("role", "group");
-    phaseBar.setAttribute("aria-label", "Filter by phase");
+    phaseBar.setAttribute("aria-label", T.phaseFilterAriaLabel);
     var phaseButtons = [
-      ["all", "All"],
-      ["I", "Phase I"],
-      ["II", "Phase II"],
-      ["III", "Phase III"]
+      ["all", T.allPhases],
+      ["I", phases.I.label],
+      ["II", phases.II.label],
+      ["III", phases.III.label]
     ].map(function (pair) {
       var b = el("button", "dprk-tl-phase-btn", pair[1]);
       b.type = "button";
@@ -290,16 +611,16 @@
     });
     toolbar.appendChild(phaseBar);
 
-    var count = el("div", "dprk-tl-count", CAMPAIGNS.length + " campaigns");
+    var count = el("div", "dprk-tl-count", T.count(campaigns.length, campaigns.length));
     toolbar.appendChild(count);
-    var reset = el("button", "dprk-tl-reset", "Reset");
+    var reset = el("button", "dprk-tl-reset", T.reset);
     reset.type = "button";
     toolbar.appendChild(reset);
     shell.appendChild(toolbar);
 
     var grid = el("div", "dprk-tl-grid");
     var timeline = el("div", "dprk-tl-timeline");
-    timeline.setAttribute("aria-label", "Campaign timeline");
+    timeline.setAttribute("aria-label", T.timelineAriaLabel);
     var detail = el("aside", "dprk-tl-detail");
     detail.setAttribute("aria-live", "polite");
     grid.appendChild(timeline);
@@ -307,12 +628,12 @@
     shell.appendChild(grid);
 
     var footer = el("div", "dprk-tl-footer");
-    footer.appendChild(el("div", "dprk-tl-footnote", "n/d = not detailed in the cited source. * Sample-level note."));
+    footer.appendChild(el("div", "dprk-tl-footnote", T.footnote));
     var links = el("div", "dprk-tl-footer-links");
     if (embed) {
-      links.appendChild(makeLink("Open full-screen interactive timeline", "/dprk-macos-timeline/", false));
+      links.appendChild(makeLink(T.openFullscreen, "/dprk-macos-timeline/", false));
     } else {
-      links.appendChild(makeLink("Back to the article", "/posts/dprk-macos-malware-2018-2026/", false));
+      links.appendChild(makeLink(T.backToArticle, "/posts/dprk-macos-malware-2018-2026/", false));
     }
     footer.appendChild(links);
     shell.appendChild(footer);
@@ -345,7 +666,7 @@
 
     function getFiltered() {
       var q = query.trim().toLowerCase();
-      return CAMPAIGNS.filter(function (c) {
+      return campaigns.filter(function (c) {
         if (currentPhase !== "all" && c.phase !== currentPhase) return false;
         if (!q) return true;
         var hay = [c.name, c.technique, c.initial, c.cluster, c.malware, c.year, c.persistence, c.c2].join(" ").toLowerCase();
@@ -365,13 +686,13 @@
       var filtered = getFiltered();
       timeline.replaceChildren();
       if (!filtered.length) {
-        timeline.appendChild(el("div", "dprk-tl-noresults", "No campaigns match this filter."));
+        timeline.appendChild(el("div", "dprk-tl-noresults", T.noResults));
         return;
       }
       PHASE_ORDER.forEach(function (phaseKey) {
         var phaseItems = filtered.filter(function (c) { return c.phase === phaseKey; });
         if (!phaseItems.length) return;
-        var phase = PHASES[phaseKey];
+        var phase = phases[phaseKey];
         var section = el("section", "dprk-tl-phase");
         section.setAttribute("data-phase", phaseKey);
         var head = el("div", "dprk-tl-phase-head");
@@ -406,31 +727,31 @@
 
     function renderDetail() {
       detail.replaceChildren();
-      var close = el("button", "dprk-tl-close", "Close");
+      var close = el("button", "dprk-tl-close", T.close);
       close.type = "button";
-      close.setAttribute("aria-label", "Close details");
+      close.setAttribute("aria-label", T.closeAriaLabel);
       close.addEventListener("click", closeSheet);
       detail.appendChild(close);
 
       if (!selectedId) {
-        detail.appendChild(el("div", "dprk-tl-kicker", "SELECT A CAMPAIGN"));
-        detail.appendChild(el("div", "dprk-tl-detail-title", "Campaign detail"));
-        detail.appendChild(el("div", "dprk-tl-detail-empty", "Choose a block in the timeline to inspect the loader, encoding, persistence, C2, and sources."));
+        detail.appendChild(el("div", "dprk-tl-kicker", T.selectKicker));
+        detail.appendChild(el("div", "dprk-tl-detail-title", T.detailTitle));
+        detail.appendChild(el("div", "dprk-tl-detail-empty", T.emptyPrompt));
         return;
       }
-      var c = CAMPAIGNS.find(function (x) { return x.id === selectedId; });
+      var c = campaigns.find(function (x) { return x.id === selectedId; });
       if (!c) return;
-      detail.appendChild(el("div", "dprk-tl-kicker", c.year + " / PHASE " + c.phase));
+      detail.appendChild(el("div", "dprk-tl-kicker", c.year + " / " + T.phaseKicker + " " + c.phase));
       detail.appendChild(el("div", "dprk-tl-detail-title", c.name));
       detail.appendChild(el("div", "dprk-tl-detail-meta", c.cluster));
-      detail.appendChild(makeDetailRow("Malware", c.malware));
-      detail.appendChild(makeDetailRow("Initial access", c.initial));
-      detail.appendChild(makeDetailRow("Loader / encoding", c.technique));
-      detail.appendChild(makeDetailRow("Persistence", c.persistence));
-      detail.appendChild(makeDetailRow("C2 / exfil", c.c2));
-      detail.appendChild(makeDetailRow("Confidence", c.confidence));
+      detail.appendChild(makeDetailRow(T.labels.malware, c.malware));
+      detail.appendChild(makeDetailRow(T.labels.initial, c.initial));
+      detail.appendChild(makeDetailRow(T.labels.technique, c.technique));
+      detail.appendChild(makeDetailRow(T.labels.persistence, c.persistence));
+      detail.appendChild(makeDetailRow(T.labels.c2, c.c2));
+      detail.appendChild(makeDetailRow(T.labels.confidence, c.confidence));
       var srcRow = el("div", "dprk-tl-field");
-      srcRow.appendChild(el("div", "dprk-tl-label", "Sources"));
+      srcRow.appendChild(el("div", "dprk-tl-label", T.labels.sources));
       var srcVal = el("div", "dprk-tl-value dprk-tl-sources");
       (c.sources || []).forEach(function (key, i) {
         var s = SOURCES[key];
@@ -477,7 +798,7 @@
 
     function updateCount() {
       var n = getFiltered().length;
-      count.textContent = (n === CAMPAIGNS.length ? CAMPAIGNS.length : n + " of " + CAMPAIGNS.length) + " campaigns";
+      count.textContent = T.count(n, campaigns.length);
     }
 
     function refresh() {
@@ -526,7 +847,7 @@
     backdrop.addEventListener("click", closeSheet);
 
     var initialHash = window.location.hash ? window.location.hash.slice(1) : "";
-    if (initialHash && CAMPAIGNS.some(function (c) { return c.id === initialHash; })) {
+    if (initialHash && campaigns.some(function (c) { return c.id === initialHash; })) {
       selectedId = initialHash;
     }
     refresh();

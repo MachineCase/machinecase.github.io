@@ -1,8 +1,11 @@
 ---
 layout: default
 ---
+{% assign L = page.lang | default: 'en' %}
+{% assign home_url = '/' %}
+{% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
 <h1 style="view-transition-name: title-{{ page.slug }}">{{ page.title }}</h1>
 <p class="meta">{{ page.date | date: "%d/%m/%Y" }}</p>
 {{ content }}
 <hr>
-<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>
+<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>

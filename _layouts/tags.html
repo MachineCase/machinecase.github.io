@@ -1,12 +1,19 @@
 ---
 layout: default
 ---
-<h1>Tags</h1>
+{% assign L = page.lang | default: 'en' %}
+{% assign UI = site.data.i18n[L] %}
+{% assign home_url = '/' %}
+{% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
+<h1>{{ UI.tags_title }}</h1>
 <hr>
 <ul>
 {% for tag in site.tags %}
-  <li>{{ tag[0] }} <span class="d">({{ tag[1] | size }})</span></li>
+  {% assign tag_posts = tag[1] | where: "lang", L %}
+  {% if tag_posts.size > 0 %}
+  <li>{{ tag[0] }} <span class="d">({{ tag_posts | size }})</span></li>
+  {% endif %}
 {% endfor %}
 </ul>
 <hr>
-<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>
+<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>
