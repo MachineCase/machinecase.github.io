@@ -367,3 +367,10 @@ html[data-theme="dark"] .dprk-atlas__search-input {
     max-width: 1200px;
   }
 }
+
+/* Long inline commands must wrap on narrow screens instead of widening the page. */
+.post-main :not(pre) > code,
+.page :not(pre) > code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

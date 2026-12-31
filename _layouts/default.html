@@ -30,7 +30,7 @@
 {% if other_lang == 'pt' %}{% assign other_url = '/pt/' %}{% endif %}
 {% endif %}
 <!doctype html>
-<html lang="{{ html_lang }}">
+<html lang="{{ html_lang }}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -276,6 +276,7 @@ p,li{color:var(--text)}
 {% if page.collection == "posts" or page.wide %}
 <link rel="stylesheet" href="{{ '/assets/css/post-toc.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/dprk-ttp.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/dprk-sources.css' | relative_url }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/liquid-glass.css' | relative_url }}">
 </head>
@@ -317,8 +318,7 @@ p,li{color:var(--text)}
 (function(){
   var root=document.documentElement;
   var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-  var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  var theme=saved||(mq.matches?'dark':'light');
+  var theme=saved||'light';
   root.setAttribute('data-theme',theme);
   var btn=document.getElementById('theme-toggle');
   function sync(){if(btn)btn.textContent=root.getAttribute('data-theme')==='dark'?'☀︎':'◐';}
