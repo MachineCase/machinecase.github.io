@@ -172,6 +172,14 @@
     };
 
     var figure = el("figure", "dprk-atlas__figure");
+    figure.setAttribute("aria-labelledby", "dprk-atlas-title");
+    var stage = el("div", "dprk-atlas__shell");
+    var aurora = el("div", "dprk-atlas__aurora");
+    aurora.setAttribute("aria-hidden", "true");
+    var glass = el("div", "dprk-atlas__glass");
+    stage.appendChild(aurora);
+    stage.appendChild(glass);
+    figure.appendChild(stage);
     var head = el("div", "dprk-atlas__head");
     var headTop = el("div", "dprk-atlas__headtop");
     var kicker = el("div", "dprk-atlas__kicker", STR.kicker);
@@ -180,9 +188,11 @@
     headTop.appendChild(kicker);
     headTop.appendChild(indexLink);
     head.appendChild(headTop);
-    head.appendChild(el("div", "dprk-atlas__title", STR.title));
+    var headTitle = el("div", "dprk-atlas__title", STR.title);
+    headTitle.id = "dprk-atlas-title";
+    head.appendChild(headTitle);
     head.appendChild(el("p", "dprk-atlas__dek", STR.dek));
-    figure.appendChild(head);
+    glass.appendChild(head);
 
     var controls = el("div", "dprk-atlas__controls");
     var searchWrap = el("label", "dprk-atlas__search");
@@ -227,7 +237,7 @@
       applyFilter();
     });
     controls.appendChild(reset);
-    figure.appendChild(controls);
+    glass.appendChild(controls);
 
     var mapScroll = el("div", "dprk-atlas__scroll");
     mapScroll.tabIndex = 0;
@@ -268,7 +278,7 @@
     });
     map.appendChild(yearRow);
     mapScroll.appendChild(map);
-    figure.appendChild(mapScroll);
+    glass.appendChild(mapScroll);
 
     var legend = el("div", "dprk-atlas__legend");
     var legendDots = el("div", "dprk-atlas__cluster-legend");
@@ -283,19 +293,20 @@
     });
     legend.appendChild(legendDots);
     legend.appendChild(el("span", "dprk-atlas__legend-note", lang === "pt" ? "O anel marca a campanha selecionada; os números correspondem ao índice." : "The ring marks the selected campaign; numbers match the index."));
-    figure.appendChild(legend);
+    glass.appendChild(legend);
 
     var selected = el("div", "dprk-atlas__selected");
     selected.setAttribute("aria-live", "polite");
-    figure.appendChild(selected);
+    glass.appendChild(selected);
 
     var chain = el("div", "dprk-atlas__chain");
-    figure.appendChild(chain);
+    glass.appendChild(chain);
 
     var caption = el("figcaption", "dprk-atlas__caption", STR.caption);
     figure.appendChild(caption);
 
     root.appendChild(figure);
+    bindGlass(stage);
 
     function select(id, fromHash) {
       if (!byId[id]) return;
@@ -432,6 +443,30 @@
     if (!initial || !byId[initial]) initial = campaigns[0].id;
     select(initial, true);
     applyFilter();
+  }
+
+  function bindGlass(stage) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || !finePointer) return;
+    var frame = 0;
+    stage.addEventListener("pointermove", function (event) {
+      if (frame) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = 0;
+        var rect = stage.getBoundingClientRect();
+        var x = ((event.clientX - rect.left) / rect.width) * 100;
+        var y = ((event.clientY - rect.top) / rect.height) * 100;
+        stage.style.setProperty("--atl-light-x", Math.max(-12, Math.min(112, x)).toFixed(1) + "%");
+        stage.style.setProperty("--atl-light-y", Math.max(-18, Math.min(118, y)).toFixed(1) + "%");
+        stage.style.setProperty("--atl-light-o", "0.55");
+      });
+    }, { passive: true });
+    stage.addEventListener("pointerleave", function () {
+      stage.style.setProperty("--atl-light-x", "18%");
+      stage.style.setProperty("--atl-light-y", "-8%");
+      stage.style.setProperty("--atl-light-o", "0.42");
+    });
   }
 
   var roots = document.querySelectorAll("[data-dprk-atlas]");
