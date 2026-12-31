@@ -50,17 +50,15 @@
     {
       id: "applejeus-2018", year: "2018", phase: "I", name: "AppleJeus (CelasTradePro)",
       cluster: "Lazarus / AppleJeus", malware: "AppleJeus", initial: "Trojanized trading app",
-      technique: "postinstall + LaunchDaemon + XOR; Base64 + RC4; osascript*", persistence: "LaunchDaemon",
-      c2: "HTTP POST to celasllc.com/checkupdate.php; GIF89a header", confidence: "High (sample-level note)",
-      note: "* osascript is sample-level; the cited public source describes postinstall, LaunchDaemon, XOR, and RC4.",
+      technique: "postinstall + LaunchDaemon + XOR; Base64 + RC4", persistence: "LaunchDaemon",
+      c2: "HTTP POST to celasllc.com/checkupdate.php; GIF89a header", confidence: "High",
       sources: ["cisaMar1", "objectiveSee2018"]
     },
     {
       id: "unioncryptotrader-2019", year: "2019", phase: "I", name: "UnionCryptoTrader",
       cluster: "Lazarus / AppleJeus", malware: "UnionCryptoTrader", initial: "Trojanized trading app",
-      technique: "postinstall /bin/sh + LaunchDaemon + Base64 + AES-CBC + in-memory; bash*", persistence: "LaunchDaemon",
-      c2: "HTTPS unioncrypto.vip/update via libcurl; fallback /tmp/updater", confidence: "High (sample-level note)",
-      note: "* bash is sample-level; the cited source describes a /bin/sh postinstall, Base64, AES-CBC, and in-memory execution.",
+      technique: "postinstall /bin/sh + LaunchDaemon + Base64 + AES-CBC + in-memory", persistence: "LaunchDaemon",
+      c2: "HTTPS unioncrypto.vip/update via libcurl; fallback /tmp/updater", confidence: "High",
       sources: ["cisaMar3", "objectiveSee2019", "systemTwo2026"]
     },
     {
@@ -73,18 +71,18 @@
     {
       id: "dacls-2020", year: "2020", phase: "I", name: "Dacls",
       cluster: "Lazarus", malware: "DaclsRAT", initial: "Trojanized 2FA app",
-      technique: "Mach-O + LaunchItem + osascript", persistence: "LaunchAgent", c2: "n/d", confidence: "High",
+      technique: "Mach-O + LaunchItem", persistence: "LaunchAgent (LaunchDaemon if root)", c2: "n/d", confidence: "High",
       sources: ["objectiveSee2020"]
     },
     {
-      id: "watchcat-2020", year: "2020", phase: "I", name: "WatchCat",
-      cluster: "Lazarus", malware: "WatchCat", initial: "n/d",
+      id: "watchcat-2020", year: "2020", phase: "I", name: "WatchCat / MediaRemote",
+      cluster: "Lazarus", malware: "WatchCat, MediaRemote", initial: "n/d",
       technique: "Mach-O + LaunchDaemon + launchctl", persistence: "LaunchDaemon", c2: "n/d", confidence: "High",
-      sources: ["objectiveSee2020"]
+      sources: ["objectiveSee2020", "sentinelOne2020"]
     },
     {
-      id: "four-families-2020", year: "2020", phase: "I", name: "CoinGoTrade / Cryptoistic / OSX.Casso / MediaRemote",
-      cluster: "Lazarus", malware: "CoinGoTrade, Cryptoistic, OSX.Casso, MediaRemote", initial: "Trojanized trading and 2FA apps",
+      id: "four-families-2020", year: "2020", phase: "I", name: "CoinGoTrade / Cryptoistic / OSX.Casso",
+      cluster: "Lazarus", malware: "CoinGoTrade, Cryptoistic, OSX.Casso", initial: "Trojanized trading apps",
       technique: "n/d", persistence: "n/d", c2: "n/d", confidence: "High (family attribution)",
       sources: ["sentinelOne2020"]
     },
@@ -250,19 +248,17 @@
     },
     "applejeus-2018": {
       initial: "Aplicativo de negociação trojanizado",
-      technique: "pós-instalação + LaunchDaemon + XOR; Base64 + RC4; osascript*",
+      technique: "pós-instalação + LaunchDaemon + XOR; Base64 + RC4",
       persistence: "LaunchDaemon",
       c2: "HTTP POST para celasllc.com/checkupdate.php; cabeçalho GIF89a",
-      confidence: "Alta (nota em nível de amostra)",
-      note: "* osascript é de nível de amostra; a fonte pública citada descreve pós-instalação, LaunchDaemon, XOR e RC4."
+      confidence: "Alta"
     },
     "unioncryptotrader-2019": {
       initial: "Aplicativo de negociação trojanizado",
-      technique: "pós-instalação /bin/sh + LaunchDaemon + Base64 + AES-CBC + em memória; bash*",
+      technique: "pós-instalação /bin/sh + LaunchDaemon + Base64 + AES-CBC + em memória",
       persistence: "LaunchDaemon",
       c2: "HTTPS unioncrypto.vip/update via libcurl; alternativa /tmp/updater",
-      confidence: "Alta (nota em nível de amostra)",
-      note: "* bash é de nível de amostra; a fonte citada descreve um pós-instalação /bin/sh, Base64, AES-CBC e execução em memória."
+      confidence: "Alta"
     },
     "applejeus-jmt-2020": {
       initial: "Aplicativo de negociação trojanizado",
@@ -273,8 +269,8 @@
     },
     "dacls-2020": {
       initial: "Aplicativo de 2FA trojanizado",
-      technique: "Mach-O + LaunchItem + osascript",
-      persistence: "LaunchAgent",
+      technique: "Mach-O + LaunchItem",
+      persistence: "LaunchAgent (LaunchDaemon se root)",
       c2: "n/d",
       confidence: "Alta"
     },
@@ -286,7 +282,7 @@
       confidence: "Alta"
     },
     "four-families-2020": {
-      initial: "Aplicativos trojanizados de negociação e 2FA",
+      initial: "Aplicativos trojanizados de negociação",
       technique: "n/d",
       persistence: "n/d",
       c2: "n/d",
