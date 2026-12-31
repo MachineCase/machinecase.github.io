@@ -200,3 +200,15 @@
     max-width: 1260px;
   }
 }
+
+/* Wide screens: the site uses the same 1200px measure as the atlas. */
+@media (min-width: 1640px) {
+  .page,
+  .page--post,
+  .page--wide {
+    max-width: 1238px;
+  }
+  .post-main {
+    max-width: 1200px;
+  }
+}

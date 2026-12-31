@@ -349,3 +349,21 @@ html[data-theme="dark"] .dprk-atlas__search-input {
   background: rgba(255, 255, 255, .06);
   border-color: rgba(255, 255, 255, .16);
 }
+
+/* Wide screens: header and footer follow the 1200px atlas measure. */
+@media (min-width: 1640px) {
+  .header-inner,
+  .footer-inner {
+    max-width: 1200px;
+  }
+}
+
+/* Wide screens: every page shares the atlas measure. */
+@media (min-width: 1640px) {
+  .page {
+    max-width: 1238px;
+  }
+  .page--post .post-main {
+    max-width: 1200px;
+  }
+}
