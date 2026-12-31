@@ -193,3 +193,10 @@
     width: 170px;
   }
 }
+
+
+@media (min-width: 1640px) {
+  .page--wide {
+    max-width: 1260px;
+  }
+}

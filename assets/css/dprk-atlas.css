@@ -889,3 +889,120 @@ html[data-theme="dark"] .dprk-atlas-open__link {
     box-shadow: none;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Open atlas
+   The campaign atlas sits directly on the site background. No
+   enclosing plate, no glass frame, no crop marks. On wide screens
+   the atlas is allowed to grow past the reading column.
+   ───────────────────────────────────────────────────────────── */
+.dprk-atlas__shell,
+.dprk-atlas__glass {
+  display: contents;
+}
+.dprk-atlas__aurora,
+.dprk-atlas__shell::before,
+.dprk-atlas__shell::after,
+.dprk-atlas__glass::after {
+  display: none;
+}
+.dprk-atlas__head {
+  padding-top: 0;
+}
+.dprk-atlas__title {
+  font-size: 1.55rem;
+}
+.dprk-atlas__dek {
+  font-size: 12.8px;
+}
+.dprk-atlas__kicker,
+.dprk-atlas__index-link {
+  font-size: 10px;
+}
+.dprk-atlas__phase-code,
+.dprk-atlas__phase-years {
+  font-size: 9.5px;
+}
+.dprk-atlas__phase-name {
+  font-size: 13px;
+}
+.dprk-atlas__year {
+  min-height: 250px;
+}
+.dprk-atlas__dots {
+  min-height: 218px;
+}
+.dprk-atlas__dot {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+.dprk-atlas__year-label {
+  font-size: 10px;
+}
+.dprk-atlas__cluster-item,
+.dprk-atlas__legend-note {
+  font-size: 9.5px;
+}
+.dprk-atlas__selected {
+  font-size: 10px;
+}
+.dprk-atlas__chain-title {
+  font-size: 1.4rem;
+}
+.dprk-atlas__chain-meta,
+.dprk-atlas__chain-confidence,
+.dprk-atlas__chain-note {
+  font-size: 10px;
+}
+.dprk-atlas__stage-head {
+  font-size: 9.5px;
+}
+.dprk-atlas__node-ttp {
+  font-size: 9.5px;
+}
+.dprk-atlas__node-proc {
+  font-size: 12.5px;
+}
+.dprk-atlas__chain-legend,
+.dprk-atlas__sources {
+  font-size: 9.5px;
+}
+.dprk-atlas__caption {
+  font-size: 12px;
+}
+.dprk-atlas__search-input {
+  height: 38px;
+  font-size: 13px;
+}
+.dprk-atlas__phase-btn,
+.dprk-atlas__reset,
+.dprk-atlas__count {
+  font-size: 10px;
+}
+@media (min-width: 1640px) {
+  .dprk-atlas {
+    width: 1200px;
+    margin-left: calc(50% - 600px);
+    margin-right: calc(50% - 600px);
+  }
+}
+@media (max-width: 900px) {
+  .dprk-atlas__title {
+    font-size: 1.3rem;
+  }
+  .dprk-atlas__year {
+    min-height: 228px;
+  }
+  .dprk-atlas__dots {
+    min-height: 194px;
+  }
+  .dprk-atlas__dot {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+  .dprk-atlas__node-proc {
+    font-size: 12px;
+  }
+}
