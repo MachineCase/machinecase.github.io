@@ -276,7 +276,7 @@ p,li{color:var(--text)}
 <script src="{{ '/assets/js/dprk-atlas.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/dprk-changeflow.js' | relative_url }}" defer></script>
 {% endif %}
-{% if page.collection == "posts" %}
+{% if page.collection == "posts" or page.wide %}
 <link rel="stylesheet" href="{{ '/assets/css/post-toc.css' | relative_url }}">
 {% endif %}
 </head>
@@ -298,7 +298,7 @@ p,li{color:var(--text)}
   </div>
 </header>
 
-<main class="page">
+<main class="page{% if page.collection == "posts" %} page--post{% endif %}{% if page.wide %} page--wide{% endif %}">
   {{ content }}
 </main>
 

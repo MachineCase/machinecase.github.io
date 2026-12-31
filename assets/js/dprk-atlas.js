@@ -459,13 +459,13 @@
         var y = ((event.clientY - rect.top) / rect.height) * 100;
         stage.style.setProperty("--atl-light-x", Math.max(-12, Math.min(112, x)).toFixed(1) + "%");
         stage.style.setProperty("--atl-light-y", Math.max(-18, Math.min(118, y)).toFixed(1) + "%");
-        stage.style.setProperty("--atl-light-o", "0.55");
+        stage.style.setProperty("--atl-light-o", "0.38");
       });
     }, { passive: true });
     stage.addEventListener("pointerleave", function () {
       stage.style.setProperty("--atl-light-x", "18%");
       stage.style.setProperty("--atl-light-y", "-8%");
-      stage.style.setProperty("--atl-light-o", "0.42");
+      stage.style.setProperty("--atl-light-o", "0.28");
     });
   }
 
