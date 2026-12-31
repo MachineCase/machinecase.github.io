@@ -388,3 +388,22 @@ html[data-theme="dark"] .dprk-cf-glass {
     min-width: 0;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Slightly heavier lines and rules in Figure 2, matching the atlas.
+   ───────────────────────────────────────────────────────────── */
+.dprk-cf-band {
+  border-bottom-width: 2px;
+}
+.dprk-cf-row {
+  border-bottom-width: 2px;
+}
+.dprk-cf-arrow {
+  height: 2px;
+}
+.dprk-cf-thesis {
+  border-left-width: 3px;
+}
+.dprk-cf-bar {
+  border-top-width: 3px;
+}
