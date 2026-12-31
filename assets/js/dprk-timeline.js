@@ -39,7 +39,11 @@
     cointelegraph2026: { label: "Cointelegraph 2026", url: "https://cointelegraph.es/news/lazarus-group-malware-crypto-business-execs-macos" },
     zscaler2026: { label: "Zscaler 2026", url: "https://www.zscaler.com/blogs/security-research/suspected-tradertraitor-group-uses-trojanized-terraform-provider-deliver" },
     sentinelLabs2026: { label: "SentinelLabs 2026", url: "https://www.sentinelone.com/labs/dont-call-us-well-call-your-apis-tradertraitor-backdoors-resurface-on-victim-with-no-crypto-ties/" },
-    foxit2026: { label: "Fox-IT 2026", url: "https://www.fox-it.com/nl/research/three-lazarus-rats-coming-for-your-cheese/" }
+    foxit2026: { label: "Fox-IT 2026", url: "https://www.fox-it.com/nl/research/three-lazarus-rats-coming-for-your-cheese/" }    ,esrc2020: { label: "ESRC 2020", url: "https://blog.alyac.co.kr/2847" },
+    att2020: { label: "AT&T TSA 2020", url: "https://www.levelblue.com/hubfs/Web/Library/Documents_pdf/16930_covid-19-insight-the-telco-security-alliance.pdf" },
+    cisaAr20: { label: "CISA AR20-133G", url: "https://www.cisa.gov/news-events/analysis-reports/ar20-133g" },
+    bca2025: { label: "BCA 2025", url: "https://news.mefiltraron.com/p/edicion-especial-como-domar-un-chollima" },
+    ahnlab2025apt: { label: "AhnLab 2025 APT", url: "https://asec.ahnlab.com/en/91595/" }
   };
 
   var CAMPAIGNS = [
@@ -89,6 +93,13 @@
       cluster: "Lazarus", malware: "CoinGoTrade, Cryptoistic, OSX.Casso, MediaRemote", initial: "Trojanized trading and 2FA apps",
       technique: "n/d", persistence: "n/d", c2: "n/d", confidence: "High (family attribution)",
       sources: ["sentinelOne2020"]
+    },
+    {
+      id: "kimsuky-2020", year: "2020", phase: "I", name: "Kimsuky",
+      cluster: "Kimsuky / Velvet Chollima", malware: "Kimsuky macOS Python implant", initial: "COVID-19 Word document",
+      technique: "Remote template + VBA + Python", persistence: "normal.dotm replacement", c2: "HTTP crphone.mireene.com; upload.php", confidence: "High (Kimsuky attribution)",
+      note: "No launchd persistence; Word template replacement and plaintext HTTP.",
+      sources: ["esrc2020", "att2020", "cisaAr20"]
     },
     {
       id: "applejeus-update-2021", year: "2021", phase: "II", name: "AppleJeus update (Kupay, CoinGoTrade, Dorusio, Ants2Whale)",
@@ -184,7 +195,7 @@
       id: "nimdoor-2025", year: "2025", phase: "III", name: "NimDoor",
       cluster: "DPRK-linked", malware: "NimDoor", initial: "Fake Zoom SDK",
       technique: "AppleScript + Nim / C++", persistence: "LaunchAgent + signal handling", c2: "n/d", confidence: "High",
-      sources: ["huntress2025", "huntability2025"]
+      sources: ["huntress2025", "huntability2025", "bca2025"]
     },
     {
       id: "ghostcall-2025", year: "2025", phase: "III", name: "GhostCall / GhostHire",
@@ -235,6 +246,14 @@
   // Campaign names, ids, years, phase codes, cluster/malware labels, source
   // labels and source references stay as they are.
   var PT_DETAILS = {
+    "kimsuky-2020": {
+      initial: "Documento Word com tema de COVID-19",
+      technique: "Template remoto + VBA + Python",
+      persistence: "Substituição de normal.dotm",
+      c2: "HTTP crphone.mireene.com; upload.php",
+      confidence: "Alta (atribuição ao Kimsuky)",
+      note: "Sem persistência via launchd; substituição de template do Word e HTTP em texto claro."
+    },
     "applejeus-2018": {
       initial: "Aplicativo de negociação trojanizado",
       technique: "pós-instalação + LaunchDaemon + XOR; Base64 + RC4; osascript*",
