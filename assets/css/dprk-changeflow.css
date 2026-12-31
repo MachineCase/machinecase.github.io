@@ -407,3 +407,25 @@ html[data-theme="dark"] .dprk-cf-glass {
 .dprk-cf-bar {
   border-top-width: 3px;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Align Figure 2 with the Campaign atlas (Figure 1):
+   same title scale, margins, and full-width caption.
+   ───────────────────────────────────────────────────────────── */
+.dprk-cf {
+  margin: 1.6rem 0 2.2rem;
+}
+.dprk-cf-top {
+  padding: 2px 4px 14px 0;
+}
+.dprk-cf-kicker {
+  font-size: 10px;
+}
+.dprk-cf-title {
+  font-size: 1.55rem;
+}
+.dprk-cf figcaption {
+  max-width: none;
+  margin: 14px 4px 0;
+  font-size: 12px;
+}
