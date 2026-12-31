@@ -429,3 +429,17 @@ html[data-theme="dark"] .dprk-cf-glass {
   margin: 14px 4px 0;
   font-size: 12px;
 }
+
+/* Figure 2 is monochrome: all visible text, rules, arrows and bars use the ink token. */
+.dprk-cf {
+  --cf-change: var(--cf-ink);
+  --cf-keep: var(--cf-ink);
+  --cf-muted: var(--cf-ink);
+  --cf-rule: var(--cf-ink);
+}
+html[data-theme="dark"] .dprk-cf {
+  --cf-change: var(--cf-ink);
+  --cf-keep: var(--cf-ink);
+  --cf-muted: var(--cf-ink);
+  --cf-rule: var(--cf-ink);
+}
