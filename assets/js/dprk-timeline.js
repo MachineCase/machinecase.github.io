@@ -314,7 +314,7 @@
     } else {
       links.appendChild(makeLink("Back to the article", "/posts/dprk-macos-malware-2018-2026/", false));
     }
-    links.appendChild(makeLink("Print version (PDF)", "/assets/files/dprk-macos-timeline-scientific-v2.pdf", true));
+    links.appendChild(makeLink("Print version (PDF)", "/assets/files/dprk-macos-product-flow.pdf", true));
     footer.appendChild(links);
     shell.appendChild(footer);
 
@@ -374,6 +374,7 @@
         if (!phaseItems.length) return;
         var phase = PHASES[phaseKey];
         var section = el("section", "dprk-tl-phase");
+        section.setAttribute("data-phase", phaseKey);
         var head = el("div", "dprk-tl-phase-head");
         head.appendChild(el("span", "dprk-tl-phase-label", phase.label));
         head.appendChild(el("span", "dprk-tl-phase-title", phase.title));
