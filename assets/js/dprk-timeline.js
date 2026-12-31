@@ -314,7 +314,6 @@
     } else {
       links.appendChild(makeLink("Back to the article", "/posts/dprk-macos-malware-2018-2026/", false));
     }
-    links.appendChild(makeLink("Print version (PDF)", "/assets/files/dprk-macos-product-flow.pdf", true));
     footer.appendChild(links);
     shell.appendChild(footer);
 
