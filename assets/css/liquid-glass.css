@@ -1,0 +1,351 @@
+/* Site-wide Arial + Liquid Glass layer.
+   Glass is reserved for navigation, the header, card-shaped navigation,
+   and controls. Article content, the atlas and Figure 2 stay open. */
+:root {
+  --lg-font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --lg-bg: linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(240, 247, 255, .46) 54%, rgba(255, 247, 238, .49));
+  --lg-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, .82), rgba(245, 251, 255, .62) 54%, rgba(255, 250, 243, .64));
+  --lg-border: rgba(255, 255, 255, .80);
+  --lg-highlight: rgba(255, 255, 255, .92);
+  --lg-shadow: 0 22px 55px -34px rgba(15, 23, 42, .42);
+  --lg-blur: blur(28px) saturate(180%);
+  --lg-fill: rgba(255, 255, 255, .32);
+  --lg-fill-strong: rgba(255, 255, 255, .50);
+}
+html[data-theme="dark"] {
+  --lg-bg: linear-gradient(135deg, rgba(50, 51, 57, .77), rgba(29, 30, 35, .50) 54%, rgba(40, 34, 29, .52));
+  --lg-bg-strong: linear-gradient(135deg, rgba(64, 65, 72, .82), rgba(36, 37, 43, .64) 54%, rgba(49, 42, 36, .66));
+  --lg-border: rgba(255, 255, 255, .18);
+  --lg-highlight: rgba(255, 255, 255, .18);
+  --lg-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
+  --lg-fill: rgba(255, 255, 255, .075);
+  --lg-fill-strong: rgba(255, 255, 255, .12);
+}
+
+/* Arial everywhere. */
+html,
+body,
+button,
+input,
+select,
+textarea,
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--lg-font);
+}
+html,
+body {
+  font-family: var(--lg-font) !important;
+}
+
+/* The site has a flat page field; the bubbles are removed in the new language. */
+.bubbles {
+  display: none !important;
+}
+
+/* ── Floating glass header ─────────────────────────────────── */
+.site-header {
+  top: 0;
+  padding: 12px 16px 0;
+  background: transparent;
+  border-bottom: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header::after {
+  display: none;
+}
+.header-inner {
+  max-width: 1078px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid var(--lg-border);
+  border-radius: 24px;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.site-header nav {
+  gap: 2px;
+}
+.site-header nav a {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.site-header nav a:hover {
+  background: var(--lg-fill);
+  border-color: var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+  color: var(--text);
+}
+.lang-switch,
+.theme-toggle {
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 8px 18px -16px rgba(15, 23, 42, .45);
+  color: var(--text);
+}
+.lang-switch:hover,
+.theme-toggle:hover {
+  background: var(--lg-fill-strong);
+  border-color: var(--lg-border);
+}
+
+/* ── Navigation cards on the home page ─────────────────────── */
+.glass,
+.post-card.glass {
+  border: 1px solid var(--lg-border);
+  border-radius: 24px;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+}
+.post-card {
+  transform: none;
+  will-change: auto;
+}
+.post-card::before {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .58), transparent 58%);
+}
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+}
+
+/* ── TOC as glass navigation, not a glass panel ────────────── */
+.post-toc-link {
+  margin: 2px 0;
+  padding: .32rem .55rem .32rem .65rem;
+  border-left: 0;
+  border-radius: 10px;
+  transition: background .18s ease, box-shadow .18s ease, color .18s ease;
+}
+.post-toc-link:hover {
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+  color: var(--text);
+}
+.post-toc-link.is-active {
+  border: 1px solid var(--lg-border);
+  border-radius: 10px;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+  color: var(--text);
+  font-weight: 600;
+}
+.post-toc-mobile {
+  border: 1px solid var(--lg-border);
+  border-radius: 18px;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+}
+
+/* ── Glass controls ─────────────────────────────────────────── */
+.theme-toggle,
+.lang-switch,
+.dprk-atlas-open__link,
+.dprk-page-links a,
+.foot a {
+  background: var(--lg-bg);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  color: var(--text);
+}
+.theme-toggle,
+.lang-switch {
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 8px 18px -16px rgba(15, 23, 42, .45);
+}
+.dprk-atlas-open__link,
+.dprk-page-links a,
+.foot a {
+  border-radius: 999px;
+  padding: 9px 15px;
+  text-decoration: none;
+}
+.dprk-atlas-open__link:hover,
+.dprk-page-links a:hover,
+.foot a:hover {
+  border-color: var(--lg-border);
+  color: var(--text);
+}
+.post-tag,
+.tag {
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+}
+
+/* Atlas controls: a glass control bar on an open atlas. */
+.dprk-atlas__controls {
+  padding: 12px;
+  border: 1px solid var(--lg-border);
+  border-radius: 18px;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-highlight);
+}
+.dprk-atlas__search-input {
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .66);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+}
+.dprk-atlas__phase-btn[aria-pressed="true"] {
+  border: 1px solid var(--lg-border);
+  border-bottom: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: var(--lg-fill-strong);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+  color: var(--text);
+}
+
+/* ── Content stays open: Figure 2 and the atlas have no plate ── */
+.dprk-cf-stage,
+.dprk-cf-glass {
+  display: contents;
+}
+.dprk-cf-aurora,
+.dprk-cf-stage::before,
+.dprk-cf-stage::after,
+.dprk-cf-glass::after {
+  display: none;
+}
+
+/* ── Reduced transparency and fallbacks ────────────────────── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-inner,
+  .glass,
+  .post-card.glass,
+  .post-toc-link.is-active,
+  .post-toc-mobile,
+  .dprk-atlas__controls,
+  .dprk-atlas-open__link,
+  .dprk-page-links a,
+  .foot a {
+    background: rgba(255, 255, 255, .92);
+  }
+  html[data-theme="dark"] .header-inner,
+  html[data-theme="dark"] .glass,
+  html[data-theme="dark"] .post-card.glass,
+  html[data-theme="dark"] .post-toc-link.is-active,
+  html[data-theme="dark"] .post-toc-mobile,
+  html[data-theme="dark"] .dprk-atlas__controls,
+  html[data-theme="dark"] .dprk-atlas-open__link,
+  html[data-theme="dark"] .dprk-page-links a,
+  html[data-theme="dark"] .foot a {
+    background: rgba(18, 19, 22, .94);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header-inner,
+  .glass,
+  .post-card.glass,
+  .post-toc-link.is-active,
+  .post-toc-mobile,
+  .dprk-atlas__controls,
+  .dprk-atlas-open__link,
+  .dprk-page-links a,
+  .foot a {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-theme="dark"] .header-inner,
+  html[data-theme="dark"] .glass,
+  html[data-theme="dark"] .post-card.glass,
+  html[data-theme="dark"] .post-toc-link.is-active,
+  html[data-theme="dark"] .post-toc-mobile,
+  html[data-theme="dark"] .dprk-atlas__controls,
+  html[data-theme="dark"] .dprk-atlas-open__link,
+  html[data-theme="dark"] .dprk-page-links a,
+  html[data-theme="dark"] .foot a {
+    background: #16171a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card,
+  .site-header nav a {
+    transition: none;
+  }
+}
+@media (max-width: 620px) {
+  .site-header {
+    padding: 8px 10px 0;
+  }
+  .header-inner {
+    padding: 9px 11px;
+    border-radius: 20px;
+  }
+}
+@media print {
+  .site-header,
+  .bubbles {
+    display: none !important;
+  }
+  .header-inner,
+  .glass,
+  .post-card.glass,
+  .post-toc-mobile,
+  .dprk-atlas__controls {
+    background: #fff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ── Readable content in the dark theme ───────────────────── */
+html[data-theme="dark"] .page h1,
+html[data-theme="dark"] .page h2,
+html[data-theme="dark"] .page h3,
+html[data-theme="dark"] .page h4,
+html[data-theme="dark"] .page p,
+html[data-theme="dark"] .page li,
+html[data-theme="dark"] .page table th,
+html[data-theme="dark"] .page table td,
+html[data-theme="dark"] .post-card .post-title,
+html[data-theme="dark"] .post-card .post-excerpt,
+html[data-theme="dark"] .hero .mc-title,
+html[data-theme="dark"] .hero .mc-sub {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .post-card .post-date {
+  color: var(--muted) !important;
+}
+html[data-theme="dark"] .post-card .post-more {
+  color: var(--blue) !important;
+}
+html[data-theme="dark"] .page table th {
+  background: rgba(255, 255, 255, .06) !important;
+}
+html[data-theme="dark"] .page table td {
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+html[data-theme="dark"] .page .post-main a:not(.dprk-atlas-open__link) {
+  color: #7cc4ff;
+}
+html[data-theme="dark"] .dprk-atlas__search-input {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .16);
+}
