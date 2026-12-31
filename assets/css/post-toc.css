@@ -131,8 +131,8 @@
     display: block;
     position: fixed;
     top: 84px;
-    left: max(10px, calc((100vw - 980px) / 2 - 250px));
-    width: clamp(130px, calc((100vw - 980px) / 2 - 30px), 210px);
+    left: 30px;
+    width: clamp(130px, calc((100vw - 980px) / 2 - 40px), 150px);
     max-height: calc(100vh - 108px);
     overflow-y: auto;
     z-index: 10;
@@ -169,5 +169,27 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+
+/* Wider reading column for posts on large screens. */
+@media (min-width: 1440px) {
+  .page--post,
+  .page--wide {
+    max-width: 1098px;
+  }
+  .page--post .post-main {
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .post-toc {
+    width: 150px;
+  }
+}
+@media (min-width: 1600px) {
+  .post-toc {
+    width: 170px;
   }
 }

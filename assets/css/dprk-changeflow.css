@@ -1,26 +1,134 @@
-/* Horizontal change/continuity flow for the DPRK macOS article. */
+/* Optical plate treatment for the change/continuity figure.
+   Clear glass, duotone field, a narrow spectrum edge, registration
+   marks, and typographic labels instead of pills. */
 .dprk-cf {
   --cf-change: #9a4f1f;
   --cf-keep: #0b3a5b;
   --cf-ink: var(--text);
   --cf-muted: var(--muted);
   --cf-rule: var(--line);
+  --cf-shell: #eef1f4;
+  --cf-cool: rgba(47, 111, 181, .20);
+  --cf-warm: rgba(193, 115, 51, .16);
+  --cf-glass: rgba(252, 252, 250, .58);
+  --cf-glass-strong: rgba(255, 255, 255, .74);
+  --cf-glass-border: rgba(255, 255, 255, .82);
+  --cf-glass-inset: rgba(255, 255, 255, .62);
+  --cf-mark: rgba(18, 27, 38, .28);
+  --cf-spectrum: linear-gradient(90deg, rgba(0, 118, 231, .55), rgba(76, 180, 255, .16) 30%, transparent 52%, rgba(255, 184, 106, .18) 70%, rgba(255, 137, 47, .52));
+  --cf-light-x: 18%;
+  --cf-light-y: -8%;
+  --cf-light-o: .34;
   margin: 2rem 0 2.2rem;
   color: var(--cf-ink);
   font-family: var(--sans);
 }
 html[data-theme="dark"] .dprk-cf {
-  --cf-change: #d6a06a;
-  --cf-keep: #2997ff;
+  --cf-change: #e0a574;
+  --cf-keep: #73b8ff;
+  --cf-rule: rgba(255, 255, 255, .12);
+  --cf-shell: #0c0d0f;
+  --cf-cool: rgba(41, 119, 255, .18);
+  --cf-warm: rgba(214, 112, 42, .16);
+  --cf-glass: rgba(18, 19, 22, .62);
+  --cf-glass-strong: rgba(32, 33, 38, .72);
+  --cf-glass-border: rgba(255, 255, 255, .17);
+  --cf-glass-inset: rgba(255, 255, 255, .16);
+  --cf-mark: rgba(245, 245, 247, .28);
+  --cf-spectrum: linear-gradient(90deg, rgba(62, 160, 255, .48), rgba(97, 190, 255, .12) 30%, transparent 52%, rgba(255, 178, 98, .14) 70%, rgba(255, 137, 47, .42));
 }
 .dprk-cf *,
 .dprk-cf *::before,
 .dprk-cf *::after {
   box-sizing: border-box;
 }
+.dprk-cf-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px 20px 4px 20px;
+  padding: 1px;
+  background: var(--cf-shell);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 18px 40px -32px rgba(20, 25, 35, .45);
+}
+html[data-theme="dark"] .dprk-cf-stage {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -28px rgba(0, 0, 0, .9);
+}
+.dprk-cf-stage::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 1px;
+  background: var(--cf-spectrum);
+  content: "";
+  pointer-events: none;
+}
+.dprk-cf-stage::after {
+  position: absolute;
+  inset: 10px;
+  z-index: 3;
+  background:
+    linear-gradient(var(--cf-mark), var(--cf-mark)) left top / 10px 1px no-repeat,
+    linear-gradient(var(--cf-mark), var(--cf-mark)) left top / 1px 10px no-repeat,
+    linear-gradient(var(--cf-mark), var(--cf-mark)) right top / 10px 1px no-repeat,
+    linear-gradient(var(--cf-mark), var(--cf-mark)) right top / 1px 10px no-repeat,
+    linear-gradient(var(--cf-mark), var(--cf-mark)) right bottom / 10px 1px no-repeat,
+    linear-gradient(var(--cf-mark), var(--cf-mark)) right bottom / 1px 10px no-repeat;
+  content: "";
+  opacity: .55;
+  pointer-events: none;
+}
+.dprk-cf-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(112deg, var(--cf-cool) 0%, transparent 40%, transparent 60%, var(--cf-warm) 100%);
+  pointer-events: none;
+}
+.dprk-cf-glass {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 19px 19px 3px 19px;
+  padding: 24px 26px 26px;
+  background: linear-gradient(135deg, var(--cf-glass-strong), var(--cf-glass) 56%, var(--cf-glass-strong));
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid var(--cf-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--cf-glass-inset),
+    inset 0 -1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 1px rgba(255, 255, 255, .06),
+    0 10px 24px -20px rgba(20, 25, 35, .45);
+}
+html[data-theme="dark"] .dprk-cf-glass {
+  box-shadow:
+    inset 0 1px 0 var(--cf-glass-inset),
+    inset 0 -1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px rgba(255, 255, 255, .03),
+    0 10px 26px -18px rgba(0, 0, 0, .9);
+}
+.dprk-cf-glass::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 36% 46% at var(--cf-light-x) var(--cf-light-y), rgba(255, 255, 255, .55), transparent 70%);
+  content: "";
+  opacity: var(--cf-light-o);
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.dprk-cf-top,
+.dprk-cf-scroll {
+  position: relative;
+  z-index: 1;
+}
 .dprk-cf-top {
-  border-top: 1px solid var(--cf-rule);
-  padding: 12px 0 10px;
+  padding: 2px 0 14px;
 }
 .dprk-cf-kicker {
   display: flex;
@@ -46,8 +154,9 @@ html[data-theme="dark"] .dprk-cf {
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding-bottom: 8px;
+  padding: 0 0 8px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(0, 0, 0, .22) transparent;
 }
 .dprk-cf-scroll:focus-visible {
   outline: 2px solid var(--cf-keep);
@@ -57,12 +166,18 @@ html[data-theme="dark"] .dprk-cf {
   min-width: 860px;
 }
 .dprk-cf-band {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 8px 0;
-  border-top: 1px solid currentColor;
+  justify-content: flex-start;
+  gap: 14px;
+  width: auto;
+  margin: 4px 0 14px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 600;
@@ -152,8 +267,13 @@ html[data-theme="dark"] .dprk-cf {
   min-width: 0;
 }
 .dprk-cf-thesis {
-  padding: 18px 0 16px;
-  border-bottom: 1px solid var(--cf-rule);
+  margin: 12px 0 18px;
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 2px solid var(--cf-ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   color: var(--cf-ink);
   font-family: var(--serif);
   font-size: 1.08rem;
@@ -188,7 +308,8 @@ html[data-theme="dark"] .dprk-cf {
   font-style: normal;
 }
 .dprk-cf figcaption {
-  margin-top: 10px;
+  max-width: 80ch;
+  margin-top: 14px;
   color: var(--cf-muted);
   font-family: var(--sans);
   font-size: 11.5px;
@@ -198,11 +319,68 @@ html[data-theme="dark"] .dprk-cf {
   .dprk-cf {
     margin: 1.6rem 0 1.8rem;
   }
+  .dprk-cf-stage {
+    border-radius: 16px 16px 3px 16px;
+  }
+  .dprk-cf-glass {
+    border-radius: 15px 15px 2px 15px;
+    padding: 18px 16px 20px;
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+  }
   .dprk-cf-title {
     font-size: 1.18rem;
   }
+  .dprk-cf-stage::after {
+    inset: 8px;
+    opacity: .42;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dprk-cf-glass::after {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dprk-cf-aurora {
+    display: none;
+  }
+  .dprk-cf-glass {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-theme="dark"] .dprk-cf-glass {
+    background: #101114;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dprk-cf-glass {
+    background: rgba(255, 255, 255, .92);
+  }
+  html[data-theme="dark"] .dprk-cf-glass {
+    background: rgba(18, 19, 22, .94);
+  }
 }
 @media print {
+  .dprk-cf-stage {
+    border: 1px solid #d8d8dc;
+    background: #fff;
+    box-shadow: none;
+  }
+  .dprk-cf-aurora,
+  .dprk-cf-glass::after,
+  .dprk-cf-stage::before,
+  .dprk-cf-stage::after {
+    display: none;
+  }
+  .dprk-cf-glass {
+    background: #fff;
+    border-color: #d8d8dc;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
   .dprk-cf-scroll {
     overflow: visible;
   }
