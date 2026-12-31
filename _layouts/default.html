@@ -272,6 +272,9 @@ p,li{color:var(--text)}
 <link rel="stylesheet" href="{{ '/assets/css/dprk-timeline.css' | relative_url }}">
 <script src="{{ '/assets/js/dprk-timeline.js' | relative_url }}" defer></script>
 {% endif %}
+{% if page.collection == "posts" %}
+<link rel="stylesheet" href="{{ '/assets/css/post-toc.css' | relative_url }}">
+{% endif %}
 </head>
 <body>
 <header class="site-header">
@@ -325,5 +328,8 @@ p,li{color:var(--text)}
   });
 })();
 </script>
+{% if page.collection == "posts" %}
+<script src="{{ '/assets/js/post-toc.js' | relative_url }}" defer></script>
+{% endif %}
 </body>
 </html>

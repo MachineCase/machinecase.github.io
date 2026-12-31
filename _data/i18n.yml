@@ -15,6 +15,9 @@ en:
   categories_title: Categories
   tags_title: Tags
   about_title: About
+  toc: "Table of Contents"
+  toc_short: "Contents"
+  toc_label: "Table of contents"
   toggle_theme: Toggle theme
   footer:
     github: github
@@ -40,6 +43,9 @@ pt:
   categories_title: Categorias
   tags_title: Tags
   about_title: Sobre
+  toc: "Índice"
+  toc_short: "Conteúdo"
+  toc_label: "Índice"
   toggle_theme: Alternar tema
   footer:
     github: github

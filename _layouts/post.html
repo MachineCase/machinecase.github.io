@@ -2,10 +2,23 @@
 layout: default
 ---
 {% assign L = page.lang | default: 'en' %}
+{% assign UI = site.data.i18n[L] %}
 {% assign home_url = '/' %}
 {% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
-<h1 style="view-transition-name: title-{{ page.slug }}">{{ page.title }}</h1>
-<p class="meta">{{ page.date | date: "%d/%m/%Y" }}</p>
-{{ content }}
-<hr>
-<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>
+<div class="post-shell">
+  <aside class="post-toc" aria-label="{{ UI.toc_label }}">
+    <div class="post-toc-title">{{ UI.toc }}</div>
+    <nav class="post-toc-nav"></nav>
+  </aside>
+  <div class="post-main">
+    <details class="post-toc-mobile">
+      <summary>{{ UI.toc_short }}</summary>
+      <nav class="post-toc-nav-mobile" aria-label="{{ UI.toc_label }}"></nav>
+    </details>
+    <h1 style="view-transition-name: title-{{ page.slug }}">{{ page.title }}</h1>
+    <p class="meta">{{ page.date | date: "%d/%m/%Y" }}</p>
+    {{ content }}
+    <hr>
+    <p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>
+  </div>
+</div>
