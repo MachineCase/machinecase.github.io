@@ -1006,3 +1006,57 @@ html[data-theme="dark"] .dprk-atlas-open__link {
     font-size: 12px;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Slightly heavier lines and rules in the Campaign atlas.
+   Kept in the atlas component only; no site-wide changes.
+   ───────────────────────────────────────────────────────────── */
+.dprk-atlas__head {
+  border-top-width: 2px;
+}
+.dprk-atlas__controls {
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+.dprk-atlas__phase-row,
+.dprk-atlas__year-row {
+  border-top-width: 2px;
+}
+.dprk-atlas__phase + .dprk-atlas__phase {
+  border-left-width: 2px;
+}
+.dprk-atlas__year {
+  border-left-width: 2px;
+}
+.dprk-atlas__year-label {
+  border-top-width: 2px;
+}
+.dprk-atlas__legend {
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+.dprk-atlas__stage {
+  border-top-width: 2px;
+}
+.dprk-atlas__stage:not(:last-child)::after {
+  height: 2px;
+}
+.dprk-atlas__node {
+  border-top-width: 2px;
+}
+.dprk-atlas__chain-rule {
+  border-top-width: 2px;
+}
+.dprk-atlas__phase-btn,
+.dprk-atlas__reset {
+  border-left-width: 2px;
+}
+.dprk-atlas__selected {
+  border-left-width: 3px;
+}
+.dprk-atlas__dot.is-selected {
+  box-shadow: 0 0 0 3px var(--atl-bg), 0 0 0 6px var(--atl-ink);
+}
+.dprk-atlas__index-link {
+  text-decoration-thickness: 2px;
+}
