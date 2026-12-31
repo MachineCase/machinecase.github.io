@@ -1,9 +1,14 @@
 ---
 layout: default
 ---
-<h1>Archives</h1>
+{% assign L = page.lang | default: 'en' %}
+{% assign UI = site.data.i18n[L] %}
+{% assign home_url = '/' %}
+{% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
+{% assign archive_posts = site.posts | where: "lang", L %}
+{% assign posts_by_year = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<h1>{{ UI.archives_title }}</h1>
 <hr>
-{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in posts_by_year %}
 <h2>{{ year.name }}</h2>
 <ul>
@@ -13,4 +18,4 @@ layout: default
 </ul>
 {% endfor %}
 <hr>
-<p class="foot"><a href="{{ '/' | relative_url }}">&laquo; {{ site.title }}</a></p>
+<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>

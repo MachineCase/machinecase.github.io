@@ -1,0 +1,39 @@
+home:
+  en: /
+  pt: /pt/
+
+about:
+  en: /about/
+  pt: /pt/about/
+
+archives:
+  en: /archives/
+  pt: /pt/archives/
+
+categories:
+  en: /categories/
+  pt: /pt/categories/
+
+tags:
+  en: /tags/
+  pt: /pt/tags/
+
+timeline:
+  en: /dprk-macos-timeline/
+  pt: /pt/dprk-macos-timeline/
+
+sea-node-defenseEvasion:
+  en: /posts/sea-node-defenseEvasion/
+  pt: /pt/posts/sea-node-defenseEvasion/
+
+dart-reverse-macos:
+  en: /posts/dart-reverse-macos/
+  pt: /pt/posts/dart-reverse-macos/
+
+when-sea-met-lre:
+  en: /posts/when-sea-met-lre/
+  pt: /pt/posts/when-sea-met-lre/
+
+dprk-macos-malware-2018-2026:
+  en: /posts/dprk-macos-malware-2018-2026/
+  pt: /pt/posts/dprk-macos-malware-2018-2026/

@@ -1,0 +1,55 @@
+en:
+  tagline: "Security, malware, reversing & curious stuff"
+  description: >-
+    macOS security researcher focused on malware analysis, reverse engineering, and threat hunting.
+    Author of the SEA Analyzer Binary Ninja plugin.
+  nav:
+    posts: posts
+    timeline: timeline
+    archives: archives
+    categories: categories
+    about: about
+    radar: radar
+  read: "read →"
+  archives_title: Archives
+  categories_title: Categories
+  tags_title: Tags
+  about_title: About
+  toc: "Table of Contents"
+  toc_short: "Contents"
+  toc_label: "Table of contents"
+  toggle_theme: Toggle theme
+  footer:
+    github: github
+    radar: radar
+    rss: rss
+    archives: archives
+    about: about
+
+pt:
+  tagline: "Segurança, malware, engenharia reversa e coisas curiosas"
+  description: >-
+    Pesquisador de segurança em macOS com foco em análise de malware, engenharia reversa e caça a ameaças.
+    Autor do plugin SEA Analyzer para Binary Ninja.
+  nav:
+    posts: artigos
+    timeline: linha do tempo
+    archives: arquivo
+    categories: categorias
+    about: sobre
+    radar: radar
+  read: "ler →"
+  archives_title: Arquivo
+  categories_title: Categorias
+  tags_title: Tags
+  about_title: Sobre
+  toc: "Índice"
+  toc_short: "Conteúdo"
+  toc_label: "Índice"
+  toggle_theme: Alternar tema
+  footer:
+    github: github
+    radar: radar
+    rss: rss
+    archives: arquivo
+    about: sobre

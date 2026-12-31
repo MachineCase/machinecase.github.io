@@ -1,0 +1,212 @@
+/* Horizontal change/continuity flow for the DPRK macOS article. */
+.dprk-cf {
+  --cf-change: #9a4f1f;
+  --cf-keep: #0b3a5b;
+  --cf-ink: var(--text);
+  --cf-muted: var(--muted);
+  --cf-rule: var(--line);
+  margin: 2rem 0 2.2rem;
+  color: var(--cf-ink);
+  font-family: var(--sans);
+}
+html[data-theme="dark"] .dprk-cf {
+  --cf-change: #d6a06a;
+  --cf-keep: #2997ff;
+}
+.dprk-cf *,
+.dprk-cf *::before,
+.dprk-cf *::after {
+  box-sizing: border-box;
+}
+.dprk-cf-top {
+  border-top: 1px solid var(--cf-rule);
+  padding: 12px 0 10px;
+}
+.dprk-cf-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--cf-muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dprk-cf-title {
+  margin: 6px 0 0;
+  color: var(--cf-ink);
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.dprk-cf-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.dprk-cf-scroll:focus-visible {
+  outline: 2px solid var(--cf-keep);
+  outline-offset: 4px;
+}
+.dprk-cf-frame {
+  min-width: 860px;
+}
+.dprk-cf-band {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 8px 0;
+  border-top: 1px solid currentColor;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.dprk-cf-band--change {
+  color: var(--cf-change);
+}
+.dprk-cf-band--keep {
+  color: var(--cf-keep);
+}
+.dprk-cf-band span:last-child {
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+.dprk-cf-row {
+  display: grid;
+  grid-template-columns: 112px minmax(180px, 1fr) 42px minmax(190px, 1.12fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 14px 0 13px;
+  border-bottom: 1px solid var(--cf-rule);
+}
+.dprk-cf-row--wide {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+.dprk-cf-label {
+  padding-top: 2px;
+  color: var(--cf-muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.dprk-cf-node {
+  min-width: 0;
+}
+.dprk-cf-year {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--cf-muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.dprk-cf-main {
+  display: block;
+  color: var(--cf-ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+.dprk-cf-sub {
+  display: block;
+  margin-top: 4px;
+  color: var(--cf-muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.dprk-cf-arrow {
+  position: relative;
+  align-self: start;
+  height: 1px;
+  margin-top: 15px;
+  background: var(--cf-change);
+}
+.dprk-cf-arrow::after {
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid var(--cf-change);
+  content: "";
+}
+.dprk-cf-wide {
+  min-width: 0;
+}
+.dprk-cf-thesis {
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--cf-rule);
+  color: var(--cf-ink);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.005em;
+}
+.dprk-cf-row--keep {
+  grid-template-columns: 112px minmax(0, 1fr);
+  border-bottom-color: var(--cf-rule);
+}
+.dprk-cf-bar {
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 2px solid var(--cf-keep);
+}
+.dprk-cf-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: var(--cf-keep);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.dprk-cf-chain i {
+  color: var(--cf-keep);
+  font-style: normal;
+}
+.dprk-cf figcaption {
+  margin-top: 10px;
+  color: var(--cf-muted);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .dprk-cf {
+    margin: 1.6rem 0 1.8rem;
+  }
+  .dprk-cf-title {
+    font-size: 1.18rem;
+  }
+}
+@media print {
+  .dprk-cf-scroll {
+    overflow: visible;
+  }
+  .dprk-cf-frame {
+    min-width: 0;
+  }
+}

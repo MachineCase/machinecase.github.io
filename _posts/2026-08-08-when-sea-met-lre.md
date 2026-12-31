@@ -4,6 +4,8 @@ date: 2026-08-08 05:27:00 -0300
 categories: [Malware Analysis, Security Research]
 tags: [Dart, AOT, Reverse Engineering, blutter, macOS, Mach-O, LC_NOTE, Reflective Loading, MITRE]
 image: "/assets/images/posts/lre.jpg"
+lang: en
+ref: when-sea-met-lre
 ---
 
 In May, I published two articles that seemed unrelated: the first was about [Node.js Single Executable Applications](/posts/sea-node-defenseEvasion/), how attackers embed JavaScript into self-contained binaries that evade static scanners, and the second was about [Reverse engineering Dart AOT binaries](/posts/dart-reverse-macos/) on macOS, where I stumbled into a discovery: **Dart's compiler hides compiled application code inside a Mach-O load command called `LC_NOTE`**. Two months later I connected the dots and arrived at this synthesis.

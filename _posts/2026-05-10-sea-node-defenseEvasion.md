@@ -4,6 +4,8 @@ date: 2026-05-10 10:37:00 -0300
 categories: [Malware Analysis, Security Research]
 tags: [Node.js, SEA, Defense Evasion, Threat Hunting, Malware Analysis]
 image: "/assets/images/posts/sea.png"
+lang: en
+ref: sea-node-defenseEvasion
 ---
 
 
