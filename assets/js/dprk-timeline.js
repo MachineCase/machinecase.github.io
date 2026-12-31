@@ -64,12 +64,6 @@
       sources: ["cisaMar3", "objectiveSee2019", "systemTwo2026"]
     },
     {
-      id: "operation-interception-2019", year: "2019", phase: "I", name: "Operation In(ter)ception",
-      cluster: "Lazarus", malware: "Operation In(ter)ception", initial: "Fake job offer",
-      technique: "signed Mach-O", persistence: "n/d", c2: "n/d", confidence: "High",
-      sources: ["eset2020", "sentinelOne2022"]
-    },
-    {
       id: "applejeus-jmt-2020", year: "2020", phase: "I", name: "AppleJeus (JMT Trading)",
       cluster: "Lazarus / AppleJeus", malware: "AppleJeus", initial: "Trojanized trading app",
       technique: "postinstall + LaunchDaemon + XOR", persistence: "LaunchDaemon",
@@ -269,13 +263,6 @@
       c2: "HTTPS unioncrypto.vip/update via libcurl; alternativa /tmp/updater",
       confidence: "Alta (nota em nível de amostra)",
       note: "* bash é de nível de amostra; a fonte citada descreve um pós-instalação /bin/sh, Base64, AES-CBC e execução em memória."
-    },
-    "operation-interception-2019": {
-      initial: "Oferta de emprego falsa",
-      technique: "Mach-O assinado",
-      persistence: "n/d",
-      c2: "n/d",
-      confidence: "Alta"
     },
     "applejeus-jmt-2020": {
       initial: "Aplicativo de negociação trojanizado",
