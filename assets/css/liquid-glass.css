@@ -197,7 +197,7 @@ body {
 /* Atlas controls: a glass control bar on an open atlas. */
 .dprk-atlas__controls {
   padding: 12px;
-  border: 1px solid var(--lg-border);
+  border: 2px solid var(--lg-border);
   border-radius: 18px;
   background: var(--lg-bg);
   -webkit-backdrop-filter: var(--lg-blur);
@@ -206,14 +206,14 @@ body {
 }
 .dprk-atlas__search-input {
   height: 38px;
-  border: 1px solid rgba(255, 255, 255, .66);
+  border: 2px solid rgba(255, 255, 255, .66);
   border-radius: 999px;
   background: rgba(255, 255, 255, .28);
   box-shadow: inset 0 1px 0 var(--lg-highlight);
 }
 .dprk-atlas__phase-btn[aria-pressed="true"] {
-  border: 1px solid var(--lg-border);
-  border-bottom: 1px solid var(--lg-border);
+  border: 2px solid var(--lg-border);
+  border-bottom: 2px solid var(--lg-border);
   border-radius: 999px;
   background: var(--lg-fill-strong);
   box-shadow: inset 0 1px 0 var(--lg-highlight);
