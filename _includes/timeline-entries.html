@@ -1,0 +1,20 @@
+{% assign L = page.lang | default: 'en' %}
+{% assign entries = site.data.timeline | sort: "date" | reverse %}
+<ol class="timeline">
+{% for entry in entries %}
+  {% if L == 'pt' %}
+    {% assign entry_title = entry.title_pt | default: entry.title %}
+    {% assign entry_text = entry.text_pt | default: entry.text %}
+  {% else %}
+    {% assign entry_title = entry.title %}
+    {% assign entry_text = entry.text %}
+  {% endif %}
+  <li class="timeline-day">
+    <time class="timeline-date" datetime="{{ entry.date }}">{% if L == 'pt' %}{{ entry.date | date: "%d/%m/%Y" }}{% else %}{{ entry.date | date: "%b %-d, %Y" }}{% endif %}</time>
+    <div class="timeline-entry">
+      {% if entry_title %}<h2>{{ entry_title | escape }}</h2>{% endif %}
+      {{ entry_text | markdownify }}
+    </div>
+  </li>
+{% endfor %}
+</ol>

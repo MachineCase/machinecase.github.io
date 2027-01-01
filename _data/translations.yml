@@ -22,6 +22,10 @@ timeline:
   en: /dprk-macos-timeline/
   pt: /pt/dprk-macos-timeline/
 
+timeline-log:
+  en: /timeline/
+  pt: /pt/timeline/
+
 sea-node-defenseEvasion:
   en: /posts/sea-node-defenseEvasion/
   pt: /pt/posts/sea-node-defenseEvasion/
