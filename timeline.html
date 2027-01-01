@@ -1,0 +1,23 @@
+---
+layout: page
+title: Timeline
+description: "What I worked on, day by day."
+permalink: /timeline/
+lang: en
+interactive: timeline
+---
+
+<p class="timeline-intro">What I worked on, day by day.</p>
+
+{% assign entries = site.data.timeline | sort: "date" | reverse %}
+<ol class="timeline">
+{% for entry in entries %}
+  <li class="timeline-day">
+    <time class="timeline-date" datetime="{{ entry.date }}">{{ entry.date | date: "%b %-d, %Y" }}</time>
+    <div class="timeline-entry">
+      {% if entry.title %}<h2>{{ entry.title | escape }}</h2>{% endif %}
+      {{ entry.text | markdownify }}
+    </div>
+  </li>
+{% endfor %}
+</ol>

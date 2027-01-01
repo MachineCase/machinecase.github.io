@@ -1,0 +1,10 @@
+# One entry per day. The timeline page sorts by date, newest first.
+# Publish new entries only after the operator approves them.
+# - date: "YYYY-MM-DD"
+#   title: "..."
+#   text: |
+#     ...
+- date: "2027-01-01"
+  title: "XPC gate scanner: whole-system scope"
+  text: |
+    I extended the XPC gate scanner to inventory and classify Apple services and binaries in one run instead of analyzing a single binary. The first full run on macOS 27.4 (26D5036l) covered 2,583 services and 1,338 binaries, with 743 listener methods classified.

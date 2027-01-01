@@ -4,7 +4,7 @@
 {% assign html_lang = L %}
 {% if L == 'pt' %}{% assign html_lang = 'pt-BR' %}{% endif %}
 {% assign home_url = '/' %}
-{% assign timeline_url = '/dprk-macos-timeline/' %}
+{% assign timeline_url = '/timeline/' %}
 {% assign archives_url = '/archives/' %}
 {% assign categories_url = '/categories/' %}
 {% assign about_url = '/about/' %}
@@ -294,6 +294,9 @@ p,li{color:var(--text)}
 <script src="{{ '/assets/js/dprk-atlas-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/dprk-atlas.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/dprk-changeflow.js' | relative_url }}" defer></script>
+{% endif %}
+{% if page.interactive == "timeline" %}
+<link rel="stylesheet" href="{{ '/assets/css/timeline.css' | relative_url }}">
 {% endif %}
 {% if page.collection == "posts" or page.wide %}
 <link rel="stylesheet" href="{{ '/assets/css/post-toc.css' | relative_url }}">

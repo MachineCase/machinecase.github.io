@@ -1,0 +1,48 @@
+/* Timeline page: a dated log, not a card wall. */
+.timeline-intro{
+  max-width:720px;
+  margin:.2rem 0 1.4rem;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.5;
+}
+html[data-theme="dark"] .page .timeline-intro{color:var(--muted)!important}
+
+.timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+.timeline-day{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:1.6rem;
+  padding:1.25rem 0;
+  border-bottom:1px solid var(--line);
+}
+.timeline-date{
+  padding-top:.2rem;
+  color:var(--muted);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.timeline-entry h2{
+  margin:0 0 .3rem;
+  font-size:1.12rem;
+  line-height:1.35;
+}
+.timeline-entry p{
+  margin:.25rem 0 0;
+  font-size:16px;
+  line-height:1.6;
+}
+.timeline-entry p:first-child{margin-top:0}
+
+@media (max-width:620px){
+  .timeline-day{grid-template-columns:1fr;gap:.35rem}
+  .timeline-date{padding-top:0}
+}
