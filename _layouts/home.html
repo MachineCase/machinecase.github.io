@@ -4,6 +4,16 @@ layout: default
 {% assign L = page.lang | default: 'en' %}
 {% assign UI = site.data.i18n[L] %}
 {% assign home_posts = site.posts | where: "lang", L %}
+<div class="bubbles" aria-hidden="true">
+  <span class="bubble" style="left:5%;width:70px;height:70px;animation-duration:24s;animation-delay:0s"></span>
+  <span class="bubble" style="left:16%;width:26px;height:26px;animation-duration:17s;animation-delay:4s"></span>
+  <span class="bubble" style="left:28%;width:50px;height:50px;animation-duration:27s;animation-delay:8s"></span>
+  <span class="bubble" style="left:43%;width:18px;height:18px;animation-duration:15s;animation-delay:2s"></span>
+  <span class="bubble" style="left:58%;width:84px;height:84px;animation-duration:31s;animation-delay:6s"></span>
+  <span class="bubble" style="left:72%;width:36px;height:36px;animation-duration:20s;animation-delay:10s"></span>
+  <span class="bubble" style="left:84%;width:60px;height:60px;animation-duration:25s;animation-delay:3s"></span>
+  <span class="bubble" style="left:94%;width:22px;height:22px;animation-duration:18s;animation-delay:7s"></span>
+</div>
 <section class="home-intro">
   <h1 class="home-title">{{ site.title }}</h1>
   <p class="home-dek">{{ UI.tagline }}</p>
