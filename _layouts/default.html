@@ -6,12 +6,14 @@
 {% assign home_url = '/' %}
 {% assign timeline_url = '/timeline/' %}
 {% assign archives_url = '/archives/' %}
+{% assign tags_url = '/tags/' %}
 {% assign categories_url = '/categories/' %}
 {% assign about_url = '/about/' %}
 {% if L == 'pt' %}
 {% assign home_url = '/pt/' %}
 {% assign timeline_url = '/pt/timeline/' %}
 {% assign archives_url = '/pt/archives/' %}
+{% assign tags_url = '/pt/tags/' %}
 {% assign categories_url = '/pt/categories/' %}
 {% assign about_url = '/pt/about/' %}
 {% endif %}
@@ -304,26 +306,29 @@ p,li{color:var(--text)}
 <link rel="stylesheet" href="{{ '/assets/css/dprk-sources.css' | relative_url }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/liquid-glass.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/audit.css' | relative_url }}">
 </head>
 <body>
+<a class="skip-link" href="#main-content">{{ UI.skip }}</a>
 <header class="site-header">
   <div class="header-inner">
     <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
     <a class="brand" href="{{ home_url | relative_url }}">{{ site.title }}</a>
     <a class="lang-switch" href="{{ other_url | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ other_name }}">{{ other_label }}</a>
     <button id="theme-toggle" class="theme-toggle" aria-label="{{ UI.toggle_theme }}" title="{{ UI.toggle_theme }}">◐</button>
-    <nav>
-      <a href="{{ home_url | relative_url }}">{{ UI.nav.posts }}</a>
-      <a href="{{ timeline_url | relative_url }}">{{ UI.nav.timeline }}</a>
-      <a href="{{ archives_url | relative_url }}">{{ UI.nav.archives }}</a>
-      <a href="{{ categories_url | relative_url }}">{{ UI.nav.categories }}</a>
-      <a href="{{ about_url | relative_url }}">{{ UI.nav.about }}</a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="{{ UI.menu }}" aria-controls="site-nav" aria-expanded="false" data-open-label="{{ UI.menu }}" data-close-label="{{ UI.close_menu }}">{{ UI.menu }}</button>
+    <nav id="site-nav" aria-label="{{ UI.nav_label }}">
+      <a href="{{ home_url | relative_url }}"{% if page.url == home_url or page.collection == "posts" or page.ref == "timeline" %} class="is-active" aria-current="page"{% endif %}>{{ UI.nav.posts }}</a>
+      <a href="{{ timeline_url | relative_url }}"{% if page.url == timeline_url %} class="is-active" aria-current="page"{% endif %}>{{ UI.nav.timeline }}</a>
+      <a href="{{ archives_url | relative_url }}"{% if page.url contains "/archives/" %} class="is-active" aria-current="page"{% endif %}>{{ UI.nav.archives }}</a>
+      <a href="{{ categories_url | relative_url }}"{% if page.url contains "/categories/" %} class="is-active" aria-current="page"{% endif %}>{{ UI.nav.categories }}</a>
+      <a href="{{ about_url | relative_url }}"{% if page.url contains "/about/" %} class="is-active" aria-current="page"{% endif %}>{{ UI.nav.about }}</a>
       <a href="https://monitor.machinecase.com.br/">{{ UI.nav.radar }}</a>
     </nav>
   </div>
 </header>
 
-<main class="page{% if page.collection == "posts" %} page--post{% endif %}{% if page.wide %} page--wide{% endif %}">
+<main id="main-content" class="page{% if page.collection == "posts" %} page--post{% endif %}{% if page.wide %} page--wide{% endif %}">
   {{ content }}
 </main>
 
@@ -334,8 +339,7 @@ p,li{color:var(--text)}
       <a href="https://github.com/machinecase">{{ UI.footer.github }}</a> ·
       <a href="https://monitor.machinecase.com.br/">{{ UI.footer.radar }}</a> ·
       <a href="{{ '/feed.xml' | relative_url }}">{{ UI.footer.rss }}</a> ·
-      <a href="{{ archives_url | relative_url }}">{{ UI.footer.archives }}</a> ·
-      <a href="{{ about_url | relative_url }}">{{ UI.footer.about }}</a>
+      <a href="{{ tags_url | relative_url }}">{{ UI.footer.tags }}</a>
     </span>
   </div>
 </footer>
@@ -354,6 +358,24 @@ p,li{color:var(--text)}
     try{localStorage.setItem('theme',next)}catch(e){}
     sync();
   });
+})();
+</script>
+<script>
+(function(){
+  var header=document.querySelector('.site-header');
+  var btn=document.getElementById('menu-toggle');
+  var nav=document.getElementById('site-nav');
+  if(!header||!btn||!nav)return;
+  function setOpen(open){
+    header.classList.toggle('menu-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    btn.textContent=open?btn.dataset.closeLabel:btn.dataset.openLabel;
+    if(open){var first=nav.querySelector('a');if(first)first.focus();}
+  }
+  btn.addEventListener('click',function(){setOpen(!header.classList.contains('menu-open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!header.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&header.classList.contains('menu-open')){setOpen(false);btn.focus();}});
 })();
 </script>
 {% if page.collection == "posts" %}

@@ -5,12 +5,19 @@ en:
     Author of the SEA Analyzer Binary Ninja plugin.
   nav:
     posts: posts
-    timeline: timeline
+    timeline: log
     archives: archives
     categories: categories
     about: about
+    tags: tags
     radar: radar
   read: "read →"
+  read_article: "Read article"
+  more_articles: "More articles"
+  menu: "Menu"
+  close_menu: "Close"
+  skip: "Skip to content"
+  nav_label: "Primary navigation"
   archives_title: Archives
   categories_title: Categories
   tags_title: Tags
@@ -25,6 +32,7 @@ en:
     rss: rss
     archives: archives
     about: about
+    tags: tags
 
 pt:
   tagline: "Segurança, malware, engenharia reversa e coisas curiosas"
@@ -33,12 +41,19 @@ pt:
     Autor do plugin SEA Analyzer para Binary Ninja.
   nav:
     posts: artigos
-    timeline: linha do tempo
+    timeline: diário
     archives: arquivo
     categories: categorias
     about: sobre
+    tags: tags
     radar: radar
   read: "ler →"
+  read_article: "Ler artigo"
+  more_articles: "Mais artigos"
+  menu: "Menu"
+  close_menu: "Fechar"
+  skip: "Pular para o conteúdo"
+  nav_label: "Navegação principal"
   archives_title: Arquivo
   categories_title: Categorias
   tags_title: Tags
@@ -53,3 +68,4 @@ pt:
     rss: rss
     archives: arquivo
     about: sobre
+    tags: tags

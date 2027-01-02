@@ -6,14 +6,11 @@ layout: default
 {% assign home_url = '/' %}
 {% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
 <h1>{{ UI.tags_title }}</h1>
-<hr>
 <ul>
 {% for tag in site.tags %}
   {% assign tag_posts = tag[1] | where: "lang", L %}
   {% if tag_posts.size > 0 %}
-  <li>{{ tag[0] }} <span class="d">({{ tag_posts | size }})</span></li>
+  <li><a href="{{ '/tags/' | relative_url }}{{ tag[0] | slugify }}/">{{ tag[0] }}</a> <span class="d">({{ tag_posts | size }})</span></li>
   {% endif %}
 {% endfor %}
 </ul>
-<hr>
-<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>

@@ -4,39 +4,40 @@ layout: default
 {% assign L = page.lang | default: 'en' %}
 {% assign UI = site.data.i18n[L] %}
 {% assign home_posts = site.posts | where: "lang", L %}
-<div class="bubbles" aria-hidden="true">
-  <span class="bubble" style="left:5%;width:70px;height:70px;animation-duration:24s;animation-delay:0s"></span>
-  <span class="bubble" style="left:16%;width:26px;height:26px;animation-duration:17s;animation-delay:4s"></span>
-  <span class="bubble" style="left:28%;width:50px;height:50px;animation-duration:27s;animation-delay:8s"></span>
-  <span class="bubble" style="left:43%;width:18px;height:18px;animation-duration:15s;animation-delay:2s"></span>
-  <span class="bubble" style="left:58%;width:84px;height:84px;animation-duration:31s;animation-delay:6s"></span>
-  <span class="bubble" style="left:72%;width:36px;height:36px;animation-duration:20s;animation-delay:10s"></span>
-  <span class="bubble" style="left:84%;width:60px;height:60px;animation-duration:25s;animation-delay:3s"></span>
-  <span class="bubble" style="left:94%;width:22px;height:22px;animation-duration:18s;animation-delay:7s"></span>
-</div>
-
-<section class="hero">
-  <h1 class="mc-title">{{ site.title }}</h1>
-  <p class="mc-sub">{{ UI.tagline }}</p>
+<section class="home-intro">
+  <h1 class="home-title">{{ site.title }}</h1>
+  <p class="home-dek">{{ UI.tagline }}</p>
 </section>
-
-<section class="posts" id="posts">
-{% for post in home_posts %}
-  {% assign tags = post.tags | join: ',' | downcase %}
-  <a class="post-card glass" href="{{ post.url | relative_url }}"
-     data-tags="{{ tags | escape }}"
-     style="view-transition-name: card-{{ post.slug }};">
-    <div class="post-top">
-      <span class="thumb" aria-hidden="true">
-        {% if post.image %}
-        <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
-        {% endif %}
-      </span>
-      <span class="post-date">{{ post.date | date: "%d/%m/%Y" }}</span>
+{% assign featured = home_posts.first %}
+{% if featured %}
+{% assign featured_text = featured.description | default: featured.excerpt %}
+<article class="featured glass">
+  <a class="featured-link{% unless featured.image %} no-media{% endunless %}" href="{{ featured.url | relative_url }}">
+    {% if featured.image %}
+    <div class="featured-media"><img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | default: '' | escape }}" loading="eager"></div>
+    {% endif %}
+    <div class="featured-copy">
+      <time class="featured-date" datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%d/%m/%Y" }}</time>
+      <h2 class="featured-title">{{ featured.title }}</h2>
+      <p class="featured-excerpt">{{ featured_text | strip_html | normalize_whitespace | truncate: 220 }}</p>
+      <span class="featured-more">{{ UI.read_article }}</span>
     </div>
-    <span class="post-title" style="view-transition-name: title-{{ post.slug }};">{{ post.title }}</span>
-    <span class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 130 }}</span>
-    <span class="post-more">{{ UI.read }}</span>
   </a>
-{% endfor %}
+</article>
+{% endif %}
+{% assign more = home_posts | slice: 1, 100 %}
+{% if more.size > 0 %}
+<section class="more-posts">
+  <h2 class="more-title">{{ UI.more_articles }}</h2>
+  {% for post in more %}
+  {% assign row_text = post.description %}
+  <a class="post-row" href="{{ post.url | relative_url }}">
+    <time class="row-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+    <div class="row-copy">
+      <h3 class="row-title">{{ post.title }}</h3>
+      {% if row_text %}<span class="row-excerpt">{{ row_text | strip_html | normalize_whitespace | truncate: 180 }}</span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
 </section>
+{% endif %}

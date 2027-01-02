@@ -6,7 +6,4 @@ layout: default
 {% assign home_url = '/' %}
 {% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
 <h1>{{ page.title | default: UI.about_title }}</h1>
-<hr>
 {{ content }}
-<hr>
-<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>

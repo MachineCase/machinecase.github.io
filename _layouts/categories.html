@@ -6,14 +6,11 @@ layout: default
 {% assign home_url = '/' %}
 {% if L == 'pt' %}{% assign home_url = '/pt/' %}{% endif %}
 <h1>{{ UI.categories_title }}</h1>
-<hr>
 <ul>
 {% for category in site.categories %}
   {% assign cat_posts = category[1] | where: "lang", L %}
   {% if cat_posts.size > 0 %}
-  <li>{{ category[0] }} <span class="d">({{ cat_posts | size }})</span></li>
+  <li><a href="{{ '/categories/' | relative_url }}{{ category[0] | slugify }}/">{{ category[0] }}</a> <span class="d">({{ cat_posts | size }})</span></li>
   {% endif %}
 {% endfor %}
 </ul>
-<hr>
-<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>

@@ -8,7 +8,6 @@ layout: default
 {% assign archive_posts = site.posts | where: "lang", L %}
 {% assign posts_by_year = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 <h1>{{ UI.archives_title }}</h1>
-<hr>
 {% for year in posts_by_year %}
 <h2>{{ year.name }}</h2>
 <ul>
@@ -17,5 +16,3 @@ layout: default
 {% endfor %}
 </ul>
 {% endfor %}
-<hr>
-<p class="foot"><a href="{{ home_url | relative_url }}">&laquo; {{ site.title }}</a></p>
