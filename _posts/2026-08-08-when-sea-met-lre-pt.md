@@ -2,7 +2,8 @@
 title: "Quando o SEA encontrou o LRE: o que o código oculto do Dart me ensinou sobre evasão de defesa no macOS"
 date: 2026-08-08 05:27:00 -0300
 categories: [Análise de Malware, Pesquisa de Segurança]
-tags: [Dart, AOT, Engenharia Reversa, blutter, macOS, Mach-O, LC_NOTE, Carregamento Reflexivo, MITRE]
+tags: [macOS, Reverse Engineering, Defense Evasion]
+description: "O encontro entre o Node.js SEA e o LC_NOTE do Dart, e o que ele ensina sobre evasão de defesa no macOS."
 image: "/assets/images/posts/lre.jpg"
 lang: pt
 ref: when-sea-met-lre

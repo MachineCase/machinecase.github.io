@@ -2,7 +2,8 @@
 title: "Engenharia reversa de dart compile exe no macOS: levando o blutter a binários AOT standalone do Dart"
 date: 2026-05-24 05:27:00 -0300
 categories: [Análise de Malware, Pesquisa de Segurança]
-tags: [Dart, AOT, Engenharia Reversa, blutter, macOS, Mach-O, LC_NOTE, Carregamento Reflexivo, MITRE]
+tags: [macOS, Reverse Engineering]
+description: "Um passo a passo pela engenharia reversa de binários AOT standalone do Dart no macOS com o blutter, do primeiro contato ao formato."
 image: "/assets/images/posts/dart.png"
 lang: pt
 ref: dart-reverse-macos

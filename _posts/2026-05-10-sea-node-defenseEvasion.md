@@ -2,7 +2,8 @@
 title: "Defense Evasion via Single Executable Applications (SEA) in Node.js"
 date: 2026-05-10 10:37:00 -0300
 categories: [Malware Analysis, Security Research]
-tags: [Node.js, SEA, Defense Evasion, Threat Hunting, Malware Analysis]
+tags: [macOS, Malware Analysis, Defense Evasion]
+description: "How Node.js SEA packs JavaScript and native binaries into a single executable, and which immutable artifacts remain for detection."
 image: "/assets/images/posts/sea.png"
 lang: en
 ref: sea-node-defenseEvasion

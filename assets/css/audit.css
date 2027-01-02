@@ -90,3 +90,6 @@
 @media (min-width:1200px){
   .page--post .post-main{padding-left:max(0px,calc(170px - (100vw - 1200px) / 2))}
 }
+
+/* Align the standalone atlas header with the atlas body. */
+.dprk-page-head{max-width:none!important;margin-left:0!important;margin-right:0!important}
