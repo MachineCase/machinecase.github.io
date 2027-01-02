@@ -22,6 +22,8 @@
     sources: "Fontes",
     index: "Índice de campanhas",
     indexShort: "Índice",
+    empty: "Nenhuma campanha encontrada. Ajuste a busca ou limpe os filtros.",
+    scrollHint: "Arraste para ver todas as fases",
     stageLabels: ["Acesso inicial", "Execução", "Persistência", "Evasão", "Coleta", "C2 / Saída"],
     legendUser: "linha tracejada: ação do usuário",
     legendMalware: "linha sólida: ação do malware",
@@ -51,6 +53,8 @@
     sources: "Sources",
     index: "Campaign index",
     indexShort: "Index",
+    empty: "No campaigns found. Adjust the search or clear the filters.",
+    scrollHint: "Swipe to see all phases",
     stageLabels: ["Initial access", "Execution", "Persistence", "Evasion", "Collection", "C2 / Exit"],
     legendUser: "dashed rule: user action",
     legendMalware: "solid rule: malware action",
@@ -171,6 +175,7 @@
       query: ""
     };
 
+    var compactHead = root.getAttribute("data-compact-head") === "true";
     var figure = el("figure", "dprk-atlas__figure");
     figure.setAttribute("aria-labelledby", "dprk-atlas-title");
     var stage = el("div", "dprk-atlas__shell");
@@ -180,19 +185,21 @@
     stage.appendChild(aurora);
     stage.appendChild(glass);
     figure.appendChild(stage);
-    var head = el("div", "dprk-atlas__head");
-    var headTop = el("div", "dprk-atlas__headtop");
-    var kicker = el("div", "dprk-atlas__kicker", STR.kicker);
-    var indexLink = el("a", "dprk-atlas__index-link", STR.index + " →");
-    indexLink.href = indexHref(root);
-    headTop.appendChild(kicker);
-    headTop.appendChild(indexLink);
-    head.appendChild(headTop);
-    var headTitle = el("div", "dprk-atlas__title", STR.title);
-    headTitle.id = "dprk-atlas-title";
-    head.appendChild(headTitle);
-    head.appendChild(el("p", "dprk-atlas__dek", STR.dek));
-    glass.appendChild(head);
+    if (!compactHead) {
+      var head = el("div", "dprk-atlas__head");
+      var headTop = el("div", "dprk-atlas__headtop");
+      var kicker = el("div", "dprk-atlas__kicker", STR.kicker);
+      var indexLink = el("a", "dprk-atlas__index-link", STR.index + " →");
+      indexLink.href = indexHref(root);
+      headTop.appendChild(kicker);
+      headTop.appendChild(indexLink);
+      head.appendChild(headTop);
+      var headTitle = el("div", "dprk-atlas__title", STR.title);
+      headTitle.id = "dprk-atlas-title";
+      head.appendChild(headTitle);
+      head.appendChild(el("p", "dprk-atlas__dek", STR.dek));
+      glass.appendChild(head);
+    }
 
     var controls = el("div", "dprk-atlas__controls");
     var searchWrap = el("label", "dprk-atlas__search");
@@ -238,6 +245,13 @@
     });
     controls.appendChild(reset);
     glass.appendChild(controls);
+    var empty = el("div", "dprk-atlas__empty", STR.empty);
+    empty.setAttribute("role", "status");
+    empty.hidden = true;
+    glass.appendChild(empty);
+    var scrollHint = el("div", "dprk-atlas__scroll-hint", STR.scrollHint + " →");
+    scrollHint.setAttribute("aria-hidden", "true");
+    glass.appendChild(scrollHint);
 
     var mapScroll = el("div", "dprk-atlas__scroll");
     mapScroll.tabIndex = 0;
@@ -339,7 +353,14 @@
         if (dotFor[c.id]) dotFor[c.id].hidden = !ok;
       });
       count.textContent = matches.length + " " + STR.of + " " + campaigns.length + " " + STR.campaigns;
-      if (matches.length && (!state.selectedId || matches.every(function (c) { return c.id !== state.selectedId; }))) {
+      var hasMatches = matches.length > 0;
+      empty.hidden = hasMatches;
+      scrollHint.hidden = !hasMatches;
+      mapScroll.hidden = !hasMatches;
+      legend.hidden = !hasMatches;
+      selected.hidden = !hasMatches;
+      chain.hidden = !hasMatches;
+      if (hasMatches && (!state.selectedId || matches.every(function (c) { return c.id !== state.selectedId; }))) {
         select(matches[0].id);
       }
     }

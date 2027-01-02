@@ -103,3 +103,22 @@
   box-shadow:inset 0 0 22px rgba(255,255,255,.55),0 8px 24px rgba(4,32,58,.10);
   animation:mc-rise linear infinite;
 }
+
+/* Campaign atlas: larger touch targets, empty state, mobile scroll cue, compact head. */
+.dprk-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 .75rem;color:var(--muted);font-size:12px;line-height:1.4}
+.dprk-breadcrumb a{color:var(--muted);text-decoration:none}
+.dprk-breadcrumb a:hover{color:var(--text);text-decoration:underline}
+.dprk-breadcrumb [aria-current]{color:var(--text)}
+.dprk-page-head .dprk-page-meta{font-size:12px!important;letter-spacing:0}
+.dprk-page-head .dprk-page-links{font-size:12px!important}
+.dprk-page-head .dprk-page-lede{margin-bottom:10px!important}
+.dprk-atlas__search-input{height:44px!important}
+.dprk-atlas__phase-btn,.dprk-atlas__reset{min-height:44px;padding-top:8px;padding-bottom:8px}
+.dprk-atlas__dot{width:44px!important;height:44px!important;font-size:10px!important}
+.dprk-atlas__dots{gap:6px}
+.dprk-atlas__empty{padding:22px 4px;color:var(--atl-muted);font-family:var(--sans);font-size:14px;line-height:1.5}
+.dprk-atlas__scroll-hint{display:none}
+.dprk-atlas__empty[hidden],.dprk-atlas__scroll-hint[hidden],.dprk-atlas__scroll[hidden],.dprk-atlas__legend[hidden],.dprk-atlas__selected[hidden],.dprk-atlas__chain[hidden]{display:none!important}
+@media (max-width:900px){
+  .dprk-atlas__scroll-hint{display:block;margin:12px 0 0;color:var(--atl-muted);font-family:var(--mono);font-size:11px;line-height:1.4}
+}
